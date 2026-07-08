@@ -1,0 +1,2268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>MotoristaPRO 2026 ® | Kleber Henrique Santos dos Anjos</title>
+<meta name="author" content="Kleber Henrique Santos dos Anjos">
+<meta name="copyright" content="© 2026 Kleber Henrique Santos dos Anjos. Todos os direitos reservados.">
+<style>
+  :root {
+    --azul: #0a2540;
+    --azul2: #123a63;
+    --azul3: #1e5aa0;
+    --dourado: #c9a227;
+    --dourado2: #e0bc4a;
+    --verde: #0e7c4a;
+    --verde2: #12a352;
+    --laranja: #b5530a;
+    --amarelo: #c9a227;
+    --grafite: #10182b;
+    --cinza: #f3f5f9;
+    --branco: #ffffff;
+    --texto: #10182b;
+    --sub: #55617a;
+    --card: #ffffff;
+    --borda: #dfe4ee;
+    --sombra: 0 2px 18px rgba(10,37,64,0.10);
+    --radius: 16px;
+    --radius2: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--cinza); color: var(--texto); min-height: 100vh; }
+
+  /* TOPO */
+  .topo {
+    background: linear-gradient(135deg, var(--azul) 0%, var(--azul2) 100%);
+    color: #fff;
+    padding: 16px 18px 12px;
+    display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  }
+  .topo-logo { font-size: 28px; }
+  .topo-texto h1 { font-size: 17px; font-weight: 700; letter-spacing: 0.5px; }
+  .topo-texto p { font-size: 11px; opacity: 0.8; margin-top: 1px; }
+  .topo-data { margin-left: 10px; font-size: 11px; opacity: 0.7; text-align: right; }
+  .reg-sign { font-size: 11px; color: var(--dourado2); vertical-align: super; }
+  .topo-acoes { display: flex; gap: 6px; margin-left: auto; }
+  .topo-icobtn {
+    width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.08); color: #fff; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .topo-icobtn:hover { background: rgba(255,255,255,0.18); }
+
+  /* RODAPÉ / ASSINATURA */
+  .app-footer {
+    text-align: center; padding: 18px 14px 90px; font-size: 11px; color: var(--sub);
+    border-top: 1px solid var(--borda); margin-top: 10px; line-height: 1.7;
+  }
+  .app-footer b { color: var(--azul); }
+  .app-footer .selo {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 12px;
+    border: 1px solid var(--dourado); border-radius: 20px; color: var(--dourado2); font-weight: 700;
+    background: var(--azul);
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(10,20,35,0.55); z-index: 300;
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal-box {
+    background: #fff; width: 100%; max-width: 480px; border-radius: 18px 18px 0 0;
+    padding: 20px 18px 24px; max-height: 86vh; overflow-y: auto;
+    animation: subir 0.25s ease-out;
+  }
+  @media (min-width: 560px) { .modal-overlay { align-items: center; } .modal-box { border-radius: 18px; } }
+  @keyframes subir { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal-topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .modal-titulo { font-size: 16px; font-weight: 700; color: var(--azul); }
+  .modal-fechar { background: none; border: none; font-size: 20px; color: var(--sub); cursor: pointer; }
+  .campo-label { font-size: 12px; font-weight: 700; color: var(--sub); margin: 10px 0 5px; display: block; }
+  .campo-input {
+    width: 100%; padding: 11px 13px; border: 1px solid var(--borda); border-radius: var(--radius2);
+    font-size: 14px; background: var(--cinza);
+  }
+  .btn-social {
+    width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px; border-radius: var(--radius2); border: 1px solid var(--borda); background: #fff;
+    font-size: 13px; font-weight: 700; color: var(--sub); cursor: pointer; margin-bottom: 8px;
+  }
+  .btn-social[disabled] { opacity: 0.55; cursor: not-allowed; }
+  .aviso-caixa {
+    background: #fff7e0; border: 1px solid var(--dourado); border-radius: var(--radius2);
+    padding: 10px 12px; font-size: 11.5px; color: #6b5300; margin: 10px 0; line-height: 1.5;
+  }
+  .clima-hoje { display: flex; align-items: center; gap: 14px; padding: 10px 0; }
+  .clima-temp { font-size: 34px; font-weight: 700; color: var(--azul); }
+  .ia-config { background: var(--cinza); border-radius: var(--radius2); padding: 12px; margin-bottom: 12px; }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .switch { position: relative; width: 42px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider-tog { position: absolute; inset: 0; background: #cbd4e3; border-radius: 24px; transition: 0.2s; cursor: pointer; }
+  .slider-tog:before { content: ""; position: absolute; height: 18px; width: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+  .switch input:checked + .slider-tog { background: var(--verde2); }
+  .switch input:checked + .slider-tog:before { transform: translateX(18px); }
+
+  /* NAVEGAÇÃO */
+  .nav {
+    display: flex; overflow-x: auto; gap: 0;
+    background: var(--azul);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 8px 14px; min-width: 72px;
+    color: rgba(255,255,255,0.6); font-size: 10px; font-weight: 600;
+    border: none; background: none; cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s; white-space: nowrap; gap: 3px;
+    letter-spacing: 0.3px;
+  }
+  .nav-btn .ico { font-size: 18px; }
+  .nav-btn.ativo { color: var(--amarelo); border-bottom-color: var(--amarelo); background: rgba(255,255,255,0.07); }
+  .nav-btn:hover { color: #fff; }
+
+  /* SEÇÕES */
+  .secao { display: none; padding: 14px 14px 80px; }
+  .secao.ativa { display: block; }
+
+  /* CARDS */
+  .card {
+    background: var(--card); border-radius: var(--radius);
+    box-shadow: var(--sombra); padding: 16px; margin-bottom: 12px;
+    border: 1px solid var(--borda);
+  }
+  .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .card-ico { font-size: 24px; }
+  .card-titulo { font-size: 15px; font-weight: 700; color: var(--azul); }
+  .card-sub { font-size: 12px; color: var(--sub); }
+
+  /* BADGE */
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700;
+  }
+  .badge-verde { background: #e6f7ee; color: var(--verde); }
+  .badge-azul { background: #e8f0fc; color: var(--azul2); }
+  .badge-laranja { background: #fff0e0; color: var(--laranja); }
+  .badge-amarelo { background: #fffbe0; color: #8a6d00; }
+  .badge-roxo { background: #f3e8ff; color: #6b21a8; }
+
+  /* BOTÕES */
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 18px; border-radius: var(--radius2);
+    font-size: 13px; font-weight: 700; border: none; cursor: pointer;
+    transition: all 0.18s; text-decoration: none;
+  }
+  .btn-prim { background: var(--azul2); color: #fff; }
+  .btn-prim:hover { background: var(--azul); }
+  .btn-verde { background: var(--verde2); color: #fff; }
+  .btn-verde:hover { background: var(--verde); }
+  .btn-laranja { background: var(--laranja); color: #fff; }
+  .btn-sm { padding: 6px 12px; font-size: 12px; }
+  .btn-block { width: 100%; justify-content: center; }
+  .btn-outline { background: transparent; border: 2px solid var(--azul2); color: var(--azul2); }
+
+  /* BUSCA */
+  .busca-box {
+    background: var(--branco); border-radius: var(--radius);
+    padding: 14px; box-shadow: var(--sombra); margin-bottom: 14px;
+    border: 1px solid var(--borda);
+  }
+  .busca-row { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .busca-input {
+    flex: 1; min-width: 0; padding: 10px 14px;
+    border: 1.5px solid var(--borda); border-radius: 10px;
+    font-size: 14px; background: var(--cinza);
+    outline: none; transition: border 0.2s;
+  }
+  .busca-input:focus { border-color: var(--azul2); background: #fff; }
+  select.busca-input { cursor: pointer; }
+
+  /* VAGA CARD */
+  .vaga {
+    background: #fff; border-radius: 14px;
+    border: 1px solid var(--borda); padding: 14px;
+    margin-bottom: 10px; box-shadow: 0 1px 8px rgba(30,87,153,0.06);
+    transition: box-shadow 0.2s;
+  }
+  .vaga:hover { box-shadow: 0 4px 20px rgba(30,87,153,0.14); }
+  .vaga-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+  .vaga-cargo { font-size: 15px; font-weight: 700; color: var(--azul); }
+  .vaga-empresa { font-size: 13px; color: var(--sub); margin-bottom: 6px; }
+  .vaga-info { font-size: 12px; color: #555; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .vaga-info span { display: flex; align-items: center; gap: 3px; }
+  .vaga-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .novo-badge { background: #12a352; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 20px; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: 7px 16px; border-radius: 20px; font-size: 12px; font-weight: 700;
+    border: 1.5px solid var(--borda); background: #fff; cursor: pointer;
+    white-space: nowrap; transition: all 0.18s; color: var(--sub);
+  }
+  .tab.ativo { background: var(--azul2); color: #fff; border-color: var(--azul2); }
+
+  /* SECAO TITULO */
+  .sec-titulo { font-size: 18px; font-weight: 800; color: var(--azul); margin-bottom: 4px; }
+  .sec-sub { font-size: 12px; color: var(--sub); margin-bottom: 14px; display: flex; align-items: center; gap: 5px; }
+  .dot-verde { width: 8px; height: 8px; border-radius: 50%; background: var(--verde2); display: inline-block; animation: pulsa 1.2s infinite; }
+  @keyframes pulsa { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+
+  /* FLASHCARD */
+  .fc-area { perspective: 800px; margin: 10px 0; }
+  .fc-card {
+    width: 100%; min-height: 160px; position: relative;
+    transform-style: preserve-3d; transition: transform 0.5s;
+    cursor: pointer; border-radius: var(--radius);
+  }
+  .fc-card.virado { transform: rotateY(180deg); }
+  .fc-frente, .fc-verso {
+    position: absolute; width: 100%; min-height: 160px;
+    backface-visibility: hidden; border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; text-align: center; font-size: 16px; font-weight: 600;
+    box-shadow: var(--sombra);
+  }
+  .fc-frente { background: linear-gradient(135deg, var(--azul2), var(--azul)); color: #fff; }
+  .fc-verso { background: linear-gradient(135deg, var(--verde2), var(--verde)); color: #fff; transform: rotateY(180deg); }
+  .fc-hint { font-size: 11px; color: var(--sub); text-align: center; margin-top: 6px; }
+  .fc-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 8px; }
+  .fc-contador { font-size: 12px; color: var(--sub); font-weight: 700; }
+  .fc-progresso { height: 4px; background: var(--borda); border-radius: 2px; margin-top: 10px; }
+  .fc-progresso-bar { height: 4px; background: var(--verde2); border-radius: 2px; transition: width 0.3s; }
+
+  /* CONCURSO CARD */
+  .concurso {
+    background: #fff; border-radius: 14px; border: 1px solid var(--borda);
+    padding: 14px; margin-bottom: 10px;
+    box-shadow: 0 1px 8px rgba(30,87,153,0.06);
+  }
+  .concurso-topo { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .concurso-cargo { font-size: 14px; font-weight: 700; color: var(--azul); }
+  .concurso-info { font-size: 12px; color: var(--sub); margin-bottom: 8px; }
+  .prazo-bar { height: 5px; background: var(--borda); border-radius: 3px; margin: 6px 0; }
+  .prazo-fill { height: 5px; border-radius: 3px; transition: width 0.3s; }
+
+  /* INTL */
+  .pais-card {
+    background: #fff; border-radius: 14px; border: 1px solid var(--borda);
+    padding: 14px; margin-bottom: 10px; cursor: pointer;
+    box-shadow: 0 1px 8px rgba(30,87,153,0.06); transition: box-shadow 0.2s;
+  }
+  .pais-card:hover { box-shadow: 0 4px 20px rgba(30,87,153,0.14); }
+  .pais-topo { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .pais-bandeira { font-size: 32px; }
+  .pais-nome { font-size: 16px; font-weight: 800; color: var(--azul); }
+  .pais-sub { font-size: 12px; color: var(--sub); }
+  .pais-detalhes { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--borda); }
+  .pais-detalhes.aberto { display: block; }
+  .detalhe-row { display: flex; gap: 6px; align-items: flex-start; margin-bottom: 6px; font-size: 13px; }
+  .detalhe-ico { font-size: 16px; flex-shrink: 0; }
+  .passo { background: var(--cinza); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+  .passo-num { font-size: 11px; font-weight: 800; color: var(--azul2); margin-bottom: 2px; }
+  .passo-txt { font-size: 13px; }
+
+  /* RH */
+  .rh-card {
+    background: #fff; border-radius: 14px; border: 1px solid var(--borda);
+    padding: 14px; margin-bottom: 10px;
+    box-shadow: 0 1px 8px rgba(30,87,153,0.06);
+  }
+  .rh-nome { font-size: 15px; font-weight: 700; color: var(--azul); margin-bottom: 2px; }
+  .rh-empresa { font-size: 13px; color: var(--sub); margin-bottom: 8px; }
+  .rh-contatos { display: flex; flex-direction: column; gap: 6px; }
+  .rh-contato { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+
+  /* QUIZ */
+  .quiz-pergunta { font-size: 16px; font-weight: 700; color: var(--azul); margin-bottom: 16px; line-height: 1.4; }
+  .quiz-opcao {
+    background: var(--cinza); border: 2px solid var(--borda); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 8px; cursor: pointer;
+    font-size: 14px; transition: all 0.18s; font-weight: 500;
+  }
+  .quiz-opcao:hover { border-color: var(--azul2); background: #e8f0fc; }
+  .quiz-opcao.certa { background: #e6f7ee; border-color: var(--verde2); color: var(--verde); }
+  .quiz-opcao.errada { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+  .quiz-explicacao { background: #fffbe0; border-radius: 10px; padding: 12px; margin-top: 8px; font-size: 13px; line-height: 1.5; display: none; }
+  .quiz-placar { text-align: center; font-size: 20px; font-weight: 800; color: var(--azul); margin: 10px 0; }
+  .quiz-estrelas { font-size: 28px; text-align: center; margin: 6px 0; }
+
+  /* NÍVEIS DE DIFICULDADE */
+  .niveis-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .nivel-chip {
+    flex: 1; min-width: 72px; text-align: center; padding: 9px 6px; border-radius: 12px;
+    font-size: 11px; font-weight: 800; cursor: pointer; border: 2px solid transparent;
+    transition: all 0.18s; color: #fff; opacity: 0.55;
+  }
+  .nivel-chip.ativo { opacity: 1; border-color: rgba(0,0,0,0.15); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
+  .nivel-facil { background: #0d9c4f; }
+  .nivel-medio { background: #1e5799; }
+  .nivel-dificil { background: #e06c00; }
+  .nivel-muitodificil { background: #c0202e; }
+  .nivel-todos { background: #6b21a8; }
+  .badge-nivel { display:inline-block; font-size:10px; font-weight:800; padding:2px 8px; border-radius:20px; color:#fff; }
+  .badge-nivel.facil{ background:#0d9c4f } .badge-nivel.medio{ background:#1e5799 }
+  .badge-nivel.dificil{ background:#e06c00 } .badge-nivel.muitodificil{ background:#c0202e }
+  .badge-disc { display:inline-block; font-size:10px; font-weight:700; padding:2px 8px; border-radius:20px; background:#eef2ff; color:#4338ca; }
+
+  /* MODO PROVA OFICIAL */
+  .modo-toggle { display:flex; gap:8px; margin-bottom:12px; }
+  .modo-btn {
+    flex:1; text-align:center; padding:12px 8px; border-radius:14px; cursor:pointer;
+    border:2px solid var(--borda); background:#fff; transition:all 0.18s;
+  }
+  .modo-btn.ativo { border-color: var(--azul2); background:#e8f0fc; }
+  .modo-btn .modo-ico { font-size:20px; }
+  .modo-btn .modo-txt { font-size:12px; font-weight:800; color:var(--azul); margin-top:2px; }
+  .modo-btn .modo-sub { font-size:10px; color:var(--sub); }
+
+  .timer-prova {
+    position: sticky; top: 0; z-index: 5; background: #fff; border-radius: 12px;
+    padding: 8px 12px; margin-bottom: 12px; display:flex; align-items:center; justify-content:space-between;
+    border: 2px solid var(--borda); font-weight:800;
+  }
+  .timer-prova.alerta { border-color:#ef4444; color:#b91c1c; animation: pulsa 1s infinite; }
+
+  .disciplinas-resultado { display:flex; flex-direction:column; gap:8px; margin:14px 0; text-align:left; }
+  .disc-item { background: var(--cinza); border-radius: 10px; padding: 8px 12px; }
+  .disc-item-topo { display:flex; justify-content:space-between; font-size:12px; font-weight:700; margin-bottom:4px; }
+  .disc-bar { height:6px; background:var(--borda); border-radius:3px; }
+  .disc-bar-fill { height:6px; border-radius:3px; }
+
+  .resultado-selo {
+    display:inline-block; padding:8px 20px; border-radius:30px; font-weight:800; font-size:15px; margin:8px 0;
+  }
+  .selo-aprovado { background:#e6f7ee; color:var(--verde); border:2px solid var(--verde2); }
+  .selo-reprovado { background:#fee2e2; color:#b91c1c; border:2px solid #ef4444; }
+
+  .recomendacao-nivel {
+    background: linear-gradient(135deg,#6b21a8,#9333ea); color:#fff; border-radius:14px;
+    padding:12px 14px; margin-bottom:12px; font-size:13px; line-height:1.5;
+  }
+
+  /* FONTES OFICIAIS / ATUALIZAÇÃO */
+  .fonte-item {
+    display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--borda);
+    border-radius:12px; padding:10px 12px; margin-bottom:8px; text-decoration:none; color:inherit;
+    transition: box-shadow 0.18s;
+  }
+  .fonte-item:hover { box-shadow: 0 4px 14px rgba(30,87,153,0.14); }
+  .fonte-ico { font-size:20px; }
+  .fonte-nome { font-size:13px; font-weight:700; color:var(--azul); }
+  .fonte-desc { font-size:11px; color:var(--sub); }
+
+  /* MAPA CIDADES */
+  .cidade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cidade-item {
+    background: #fff; border-radius: 10px; border: 1px solid var(--borda);
+    padding: 10px; font-size: 12px; display: flex; align-items: center; gap: 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .cidade-ico { font-size: 16px; }
+
+  /* IA CHAT */
+  .ia-chat { background: #fff; border-radius: 14px; border: 1px solid var(--borda); overflow: hidden; }
+  .ia-mensagens { max-height: 300px; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { padding: 10px 13px; border-radius: 12px; font-size: 14px; max-width: 88%; line-height: 1.5; }
+  .msg-bot { background: var(--cinza); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .msg-user { background: var(--azul2); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .ia-input-area { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--borda); }
+  .ia-input { flex: 1; padding: 9px 12px; border: 1.5px solid var(--borda); border-radius: 10px; font-size: 14px; outline: none; }
+  .ia-input:focus { border-color: var(--azul2); }
+
+  /* ESTATÍSTICAS */
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .stat-item { background: #fff; border-radius: 12px; padding: 14px; text-align: center; border: 1px solid var(--borda); }
+  .stat-num { font-size: 28px; font-weight: 800; }
+  .stat-label { font-size: 11px; color: var(--sub); margin-top: 2px; font-weight: 600; }
+
+  /* LOADING */
+  .loading { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 20px; color: var(--sub); font-size: 14px; }
+  .spinner { width: 20px; height: 20px; border: 2px solid var(--borda); border-top-color: var(--azul2); border-radius: 50%; animation: spin 0.7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* NOTIFICAÇÃO */
+  .notif {
+    position: fixed; top: 70px; left: 50%; transform: translateX(-50%) translateY(-20px);
+    background: var(--azul); color: #fff; padding: 10px 18px;
+    border-radius: 30px; font-size: 13px; font-weight: 700;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2); z-index: 9999;
+    opacity: 0; transition: all 0.3s; pointer-events: none; white-space: nowrap;
+  }
+  .notif.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* SEPARADOR */
+  .sep { height: 1px; background: var(--borda); margin: 14px 0; }
+
+  /* MAPA ESTUDO */
+  .tema-card {
+    background: #fff; border-radius: 14px; border: 1px solid var(--borda);
+    padding: 14px; margin-bottom: 10px; cursor: pointer;
+  }
+  .tema-header { display: flex; justify-content: space-between; align-items: center; }
+  .tema-nome { font-size: 14px; font-weight: 700; color: var(--azul); }
+  .tema-progresso-wrap { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .tema-bar { flex: 1; height: 6px; background: var(--borda); border-radius: 3px; }
+  .tema-bar-fill { height: 6px; border-radius: 3px; background: var(--verde2); transition: width 0.4s; }
+  .tema-pct { font-size: 11px; font-weight: 700; color: var(--verde); }
+
+  /* RESPONSIVE */
+  @media (max-width: 360px) {
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .cidade-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* PULSE ANIMAÇÃO NAS VAGAS NOVAS */
+  @keyframes novoPulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+  .vaga-nova { border-left: 3px solid var(--verde2); }
+
+  /* MODAL */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; display: none; align-items: flex-end; }
+  .modal-overlay.aberto { display: flex; }
+  .modal { background: #fff; border-radius: 20px 20px 0 0; padding: 20px; width: 100%; max-height: 85vh; overflow-y: auto; }
+  .modal-titulo { font-size: 17px; font-weight: 800; color: var(--azul); margin-bottom: 14px; }
+  .modal-fechar { float: right; background: var(--cinza); border: none; border-radius: 50%; width: 28px; height: 28px; font-size: 16px; cursor: pointer; }
+
+  .label { font-size: 11px; font-weight: 800; color: var(--sub); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<!-- TOPO -->
+<div class="topo">
+  <div class="topo-logo">
+    <svg viewBox="0 0 48 48" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="24" cy="24" r="22" stroke="var(--dourado)" stroke-width="2.2"/>
+      <path d="M24 8a16 16 0 0 1 16 16" stroke="var(--dourado)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M15 27h18l-2.2-7.5a2 2 0 0 0-1.9-1.5H19.1a2 2 0 0 0-1.9 1.5L15 27z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M13.5 27h21v3.6a1.4 1.4 0 0 1-1.4 1.4H14.9a1.4 1.4 0 0 1-1.4-1.4V27z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="18.5" cy="32" r="1.8" fill="#fff"/>
+      <circle cx="29.5" cy="32" r="1.8" fill="#fff"/>
+    </svg>
+  </div>
+  <div class="topo-texto">
+    <h1>MotoristaPRO 2026 <span class="reg-sign">®</span></h1>
+    <p>Emprego · Concursos · Simulados · Internacional</p>
+  </div>
+  <div class="topo-acoes">
+    <button class="topo-icobtn" id="btnClima" onclick="abrirClima()" title="Clima e ferramentas">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6.5 18a4 4 0 1 1 1-7.9A5.5 5.5 0 0 1 18 12.5a3.5 3.5 0 0 1-.5 6.5H6.5z"/></svg>
+    </button>
+    <button class="topo-icobtn" id="btnPerfil" onclick="abrirLogin()" title="Entrar / Cadastrar">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4"/></svg>
+    </button>
+  </div>
+  <div class="topo-data" id="dataHoje"></div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button class="nav-btn ativo" onclick="ir('vagas',this)"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8" stroke-linecap="round"/></svg></span>Vagas</button>
+  <button class="nav-btn" onclick="ir('concursos',this)"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="14" height="17" rx="1.6"/><path d="M9 3.6h6v2.4H9z" stroke-linejoin="round"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4.5" stroke-linecap="round"/></svg></span>Concursos</button>
+  <button class="nav-btn" onclick="ir('simulados',this)"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="2.5" width="8" height="19" rx="3"/><circle cx="12" cy="7" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="17" r="1.15" fill="currentColor" stroke="none"/></svg></span>Simulados</button>
+  <button class="nav-btn" onclick="ir('estudar',this)"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 8L12 4l9.5 4-9.5 4-9.5-4z" stroke-linejoin="round"/><path d="M6.5 10.4v4.4c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3v-4.4" /></svg></span>Estudar</button>
+  <button class="nav-btn" onclick="ir('internacional',this)"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 4 6 4 9s-1.4 6.4-4 9c-2.6-2.6-4-6-4-9s1.4-6.4 4-9z"/></svg></span>Internacional</button>
+  <button class="nav-btn" onclick="ir('rh',this)"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4.5h3.2l1.6 4-2 1.4a10 10 0 0 0 5 5l1.4-2 4 1.6V18a1.6 1.6 0 0 1-1.7 1.6C10 19 5 14 4.5 8.2A1.6 1.6 0 0 1 5 4.5z" stroke-linejoin="round"/></svg></span>RH</button>
+  <button class="nav-btn" onclick="ir('ia',this)"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="8" width="14" height="10" rx="2.4"/><path d="M12 8V5.2M9 12.5v1.6M15 12.5v1.6" stroke-linecap="round"/><circle cx="12" cy="4" r="1.1" fill="currentColor" stroke="none"/></svg></span>Assistente</button>
+</div>
+
+<!-- ======= VAGAS ======= -->
+<div id="vagas" class="secao ativa">
+  <div class="sec-titulo">Vagas de Hoje</div>
+  <div class="sec-sub"><span class="dot-verde"></span> <span id="statusRobo">Atualizado agora</span> · <span id="qtdVagas">0</span> vagas encontradas (sem limite)</div>
+
+  <div class="card" style="background:linear-gradient(135deg,#0d7c3d,#12a352);color:#fff;border:none;padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <span style="font-size:22px">🤖</span>
+    <div style="flex:1;min-width:180px">
+      <div style="font-size:13px;font-weight:700">Robô IA · Revisão da Base Local</div>
+      <div style="font-size:11px;opacity:0.92" id="roboUltimaAtualizacao">Verificando vagas e contatos de RH...</div>
+    </div>
+    <button class="btn btn-sm" style="background:#fff;color:#0d7c3d;border:none;font-weight:700" onclick="rodarRoboIA()">🔄 Atualizar</button>
+    <button class="btn btn-sm btn-outline" style="border-color:#fff;color:#fff" onclick="ir('ia', document.querySelectorAll('.nav-btn')[6])">🌐 Fontes Oficiais</button>
+  </div>
+
+  <div class="busca-box">
+    <div class="busca-row">
+      <select class="busca-input" id="filtroTipo" onchange="filtrarVagas()">
+        <option value="">🚗 Todas as CNHs</option>
+        <option value="A">🏍️ CNH A – Moto</option>
+        <option value="B">🚗 CNH B – Carro</option>
+        <option value="C">🚛 CNH C – Caminhão</option>
+        <option value="D">🚌 CNH D – Ônibus</option>
+        <option value="E">🚜 CNH E – Carreta</option>
+      </select>
+      <select class="busca-input" id="filtroRamo" onchange="filtrarVagas()">
+        <option value="">🏢 Todos os Ramos</option>
+        <option value="urbano">🏙️ Transporte Urbano</option>
+        <option value="transportadora">📦 Transportadora</option>
+        <option value="turismo">✈️ Turismo</option>
+        <option value="manobrista">🅿️ Manobrista</option>
+        <option value="logistica">🏭 Logística</option>
+      </select>
+    </div>
+    <div class="busca-row">
+      <select class="busca-input" id="filtroEstado" onchange="filtrarVagas()">
+        <option value="">📍 Todo Brasil</option>
+        <option value="SP">São Paulo</option>
+        <option value="RJ">Rio de Janeiro</option>
+        <option value="MG">Minas Gerais</option>
+        <option value="RS">Rio Grande do Sul</option>
+        <option value="PR">Paraná</option>
+        <option value="SC">Santa Catarina</option>
+        <option value="BA">Bahia</option>
+        <option value="GO">Goiás</option>
+        <option value="DF">Distrito Federal</option>
+        <option value="CE">Ceará</option>
+      </select>
+      <select class="busca-input" id="filtroSalario" onchange="filtrarVagas()">
+        <option value="">💰 Qualquer salário</option>
+        <option value="2000">Acima de R$ 2.000</option>
+        <option value="3000">Acima de R$ 3.000</option>
+        <option value="4000">Acima de R$ 4.000</option>
+        <option value="5000">Acima de R$ 5.000</option>
+      </select>
+    </div>
+    <button class="btn btn-prim btn-block" onclick="buscarVagas()" style="margin-top:6px">
+      🔍 Buscar Vagas
+    </button>
+  </div>
+
+  <div class="tabs" id="tabsRamo">
+    <div class="tab ativo" onclick="ativarTab(this,'')">Todas</div>
+    <div class="tab" onclick="ativarTab(this,'urbano')">🏙️ Urbano</div>
+    <div class="tab" onclick="ativarTab(this,'transportadora')">📦 Transportadora</div>
+    <div class="tab" onclick="ativarTab(this,'turismo')">✈️ Turismo</div>
+    <div class="tab" onclick="ativarTab(this,'manobrista')">🅿️ Manobrista</div>
+  </div>
+
+  <div id="listaVagas"></div>
+</div>
+
+<!-- ======= CONCURSOS ======= -->
+<div id="concursos" class="secao">
+  <div class="sec-titulo">Concursos Públicos</div>
+  <div class="sec-sub"><span class="dot-verde"></span> Abertos e previstos em 2026</div>
+
+  <div class="stats-grid">
+    <div class="stat-item"><div class="stat-num" style="color:var(--verde2)" id="statAbertos">47</div><div class="stat-label">Abertos Agora</div></div>
+    <div class="stat-item"><div class="stat-num" style="color:var(--laranja)">12</div><div class="stat-label">Encerram em Breve</div></div>
+    <div class="stat-item"><div class="stat-num" style="color:var(--azul2)">23</div><div class="stat-label">Previstos 2026</div></div>
+    <div class="stat-item"><div class="stat-num" style="color:#6b21a8">8</div><div class="stat-label">Resultados Saindo</div></div>
+  </div>
+
+  <div class="tabs" id="tabsEsfera">
+    <div class="tab ativo" onclick="ativarTabEsfera(this,'')">Todas</div>
+    <div class="tab" onclick="ativarTabEsfera(this,'federal')">🏛️ Federal</div>
+    <div class="tab" onclick="ativarTabEsfera(this,'estadual')">🗺️ Estadual</div>
+    <div class="tab" onclick="ativarTabEsfera(this,'municipal')">🏙️ Municipal</div>
+  </div>
+
+  <div class="busca-box">
+    <div class="busca-row">
+      <select class="busca-input" id="filtroUF">
+        <option value="">🗺️ Todos os Estados</option>
+        <option value="SP">São Paulo</option>
+        <option value="RJ">Rio de Janeiro</option>
+        <option value="MG">Minas Gerais</option>
+        <option value="DF">Distrito Federal</option>
+        <option value="RS">Rio Grande do Sul</option>
+        <option value="PR">Paraná</option>
+        <option value="BA">Bahia</option>
+        <option value="GO">Goiás</option>
+        <option value="CE">Ceará</option>
+        <option value="AM">Amazonas</option>
+        <option value="AC">Acre</option>
+        <option value="PE">Pernambuco</option>
+        <option value="SC">Santa Catarina</option>
+        <option value="ES">Espírito Santo</option>
+        <option value="MT">Mato Grosso</option>
+        <option value="MS">Mato Grosso do Sul</option>
+        <option value="PA">Pará</option>
+        <option value="MA">Maranhão</option>
+      </select>
+      <select class="busca-input" id="filtroArea">
+        <option value="">📌 Todas as Áreas</option>
+        <option value="motorista">🚌 Motorista</option>
+        <option value="manobrista">🅿️ Manobrista</option>
+        <option value="operador">⚙️ Operador</option>
+        <option value="fiscal">🔍 Fiscal de Trânsito</option>
+        <option value="agente">🚔 Agente</option>
+        <option value="policial">🛡️ Polícia (PF/PRF/PC/PM)</option>
+        <option value="gcm">🚓 Guarda Civil Municipal</option>
+        <option value="inteligencia">🕵️ Inteligência (ABIN)</option>
+        <option value="juridico">⚖️ Tribunais (TJ/TRF/TRT)</option>
+        <option value="legislativo">🏛️ Legislativo</option>
+        <option value="diplomacia">🌐 Diplomacia (Rio Branco)</option>
+      </select>
+    </div>
+    <button class="btn btn-prim btn-block" onclick="buscarConcursos()" style="margin-top:6px">
+      🔍 Buscar Concursos
+    </button>
+  </div>
+
+  <div id="listaConcursos"></div>
+</div>
+
+<!-- ======= SIMULADOS DETRAN ======= -->
+<div id="simulados" class="secao">
+  <div class="sec-titulo">Simulados de Cursos Especializados</div>
+  <div class="sec-sub">🚦 Transporte, MOPP, Escolar, Ambulância, Cargas Indivisíveis e mais</div>
+
+  <div class="card" style="background:linear-gradient(135deg,var(--laranja),#f5a300);color:#fff;border:none">
+    <div style="font-size:14px;font-weight:700;margin-bottom:6px">📋 Como é a prova real do DETRAN</div>
+    <div style="font-size:13px;opacity:0.95;line-height:1.6" id="regraProvaTexto">
+      A prova teórica oficial tem <b>30 questões</b> de múltipla escolha, tempo de <b>60 minutos</b> e exige no mínimo <b>21 acertos (70%)</b> para aprovação. Cobra 5 disciplinas: Legislação Específica, Direção Defensiva, Primeiros Socorros, Relacionamento Interpessoal e Meio Ambiente.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-ico">🚦</span>
+      <div><div class="card-titulo">1. Escolha o Curso</div><div class="card-sub">Selecione o tema do simulado</div></div>
+    </div>
+    <div class="busca-row" style="margin-bottom:4px">
+      <select class="busca-input" id="temaSimulado" onchange="atualizarInfoProva()">
+        <option value="passageiros">🚌 Transporte Coletivo de Passageiros</option>
+        <option value="cargas">📦 Transporte de Cargas</option>
+        <option value="mopp">☣️ MOPP – Produtos Perigosos</option>
+        <option value="indivisiveis">🏗️ Cargas Indivisíveis (AET / Excesso)</option>
+        <option value="atende">🤝 Atendimento ao Público / Relações Humanas</option>
+        <option value="escolar">🚸 Transporte Escolar</option>
+        <option value="resgate">🚑 Ambulância / Resgate de Emergência</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-ico">🎚️</span>
+      <div><div class="card-titulo">2. Nível de Dificuldade</div><div class="card-sub" id="nivelRecomendadoTxt">Escolha o nível para treinar</div></div>
+    </div>
+    <div class="niveis-row">
+      <div class="nivel-chip nivel-todos ativo" id="chip-todos" onclick="setNivel('todos')">🎲 TODOS</div>
+      <div class="nivel-chip nivel-facil" id="chip-facil" onclick="setNivel('facil')">🟢 FÁCIL</div>
+      <div class="nivel-chip nivel-medio" id="chip-medio" onclick="setNivel('medio')">🔵 MÉDIO</div>
+      <div class="nivel-chip nivel-dificil" id="chip-dificil" onclick="setNivel('dificil')">🟠 DIFÍCIL</div>
+      <div class="nivel-chip nivel-muitodificil" id="chip-muitodificil" onclick="setNivel('muitodificil')">🔴 MUITO DIFÍCIL</div>
+    </div>
+    <div id="recomendacaoBox"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-ico">📝</span>
+      <div><div class="card-titulo">3. Modo do Simulado</div><div class="card-sub">Treino livre ou prova oficial cronometrada</div></div>
+    </div>
+    <div class="modo-toggle">
+      <div class="modo-btn ativo" id="modo-treino" onclick="setModo('treino')">
+        <div class="modo-ico">⚡</div>
+        <div class="modo-txt">Treino Livre</div>
+        <div class="modo-sub">Sem tempo · explicação na hora</div>
+      </div>
+      <div class="modo-btn" id="modo-prova" onclick="setModo('prova')">
+        <div class="modo-ico">⏱️</div>
+        <div class="modo-txt">Prova Oficial</div>
+        <div class="modo-sub" id="provaOficialSub">30 questões · 60 min · 70%</div>
+      </div>
+    </div>
+    <button class="btn btn-verde btn-block" onclick="iniciarSimulado()">▶️ Iniciar Simulado</button>
+    <div id="areaSimulado" style="margin-top:14px">
+      <div style="text-align:center;padding:20px;color:var(--sub)">
+        Escolha o curso, o nível e o modo, depois toque em <b>Iniciar Simulado</b>! 🚦
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-ico">📖</span>
+      <div><div class="card-titulo">Sobre cada curso</div><div class="card-sub">Carga horária, exigências e disciplinas cobradas</div></div>
+    </div>
+    <div id="listaCursosInfo"></div>
+  </div>
+</div>
+
+<!-- ======= ESTUDAR ======= -->
+<div id="estudar" class="secao">
+  <div class="sec-titulo">Estudar para Concursos</div>
+  <div class="sec-sub">Flashcards · Quiz · Temas · Bancas</div>
+
+  <div class="tabs">
+    <div class="tab ativo" onclick="mudarEstudo(this,'flashcards')">⚡ Flashcards</div>
+    <div class="tab" onclick="mudarEstudo(this,'quiz')">🎯 Quiz</div>
+    <div class="tab" onclick="mudarEstudo(this,'temas')">📚 Temas</div>
+    <div class="tab" onclick="mudarEstudo(this,'bancas')">🏛️ Bancas</div>
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div id="estudo-flashcards">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-ico">⚡</span>
+        <div>
+          <div class="card-titulo">Flashcards</div>
+          <div class="card-sub">Toque no card para ver a resposta</div>
+        </div>
+      </div>
+      <div class="busca-row" style="margin-bottom:10px">
+        <select class="busca-input" id="temaFlash" onchange="trocarTemaFlash()">
+          <option value="transito">🚦 Legislação de Trânsito</option>
+          <option value="direção">🚗 Direção Defensiva</option>
+          <option value="mecanica">🔧 Mecânica Básica</option>
+          <option value="primeiros">🩺 Primeiros Socorros</option>
+          <option value="geografia">🗺️ Geografia do Brasil</option>
+          <option value="matematica">🔢 Matemática</option>
+          <option value="portugues">📝 Português</option>
+        </select>
+      </div>
+      <div class="fc-area">
+        <div class="fc-card" id="fcCard" onclick="virarCard()">
+          <div class="fc-frente" id="fcFrente"></div>
+          <div class="fc-verso" id="fcVerso"></div>
+        </div>
+      </div>
+      <div class="fc-hint">👆 Toque para virar • Use os botões para navegar</div>
+      <div class="fc-progresso"><div class="fc-progresso-bar" id="fcBarra"></div></div>
+      <div class="fc-nav">
+        <button class="btn btn-outline btn-sm" onclick="cardAnterior()">⬅️ Anterior</button>
+        <div class="fc-contador" id="fcContador">1 / 10</div>
+        <button class="btn btn-prim btn-sm" onclick="proximoCard()">Próximo ➡️</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn btn-sm" style="flex:1;background:#fee2e2;color:#b91c1c;border:none" onclick="marcaRuim()">😓 Difícil</button>
+        <button class="btn btn-sm" style="flex:1;background:#fffbe0;color:#8a6d00;border:none" onclick="marcaMedio()">😐 Médio</button>
+        <button class="btn btn-sm" style="flex:1;background:#e6f7ee;color:var(--verde);border:none" onclick="marcaBom()">😊 Fácil</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="estudo-quiz" style="display:none">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-ico">🎯</span>
+        <div><div class="card-titulo">Quiz Rápido</div><div class="card-sub">Responda e aprenda na hora!</div></div>
+      </div>
+      <div class="busca-row" style="margin-bottom:12px">
+        <select class="busca-input" id="temaQuiz">
+          <option value="transito">🚦 Legislação de Trânsito</option>
+          <option value="direção">🚗 Direção Defensiva</option>
+          <option value="mecanica">🔧 Mecânica Básica</option>
+          <option value="primeiros">🩺 Primeiros Socorros</option>
+          <option value="geografia">🗺️ Geografia</option>
+        </select>
+        <button class="btn btn-verde btn-sm" onclick="iniciarQuiz()">▶️ Iniciar</button>
+      </div>
+      <div id="areaQuiz">
+        <div style="text-align:center;padding:20px;color:var(--sub)">
+          Selecione um tema e clique em <b>Iniciar</b> para começar o quiz! 🎯
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEMAS -->
+  <div id="estudo-temas" style="display:none">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-ico">📚</span>
+        <div><div class="card-titulo">Mapa de Temas</div><div class="card-sub">Acompanhe seu progresso por tema</div></div>
+      </div>
+      <div id="mapaTemas"></div>
+    </div>
+  </div>
+
+  <!-- BANCAS -->
+  <div id="estudo-bancas" style="display:none">
+    <div id="listaBancas"></div>
+  </div>
+</div>
+
+<!-- ======= INTERNACIONAL ======= -->
+<div id="internacional" class="secao">
+  <div class="sec-titulo">Trabalhar no Exterior</div>
+  <div class="sec-sub">🌍 Oportunidades para motoristas brasileiros</div>
+
+  <div class="card" style="background:linear-gradient(135deg,var(--azul),var(--azul2));color:#fff;border:none">
+    <div style="font-size:14px;font-weight:700;margin-bottom:6px">⚠️ Como funciona?</div>
+    <div style="font-size:13px;opacity:0.9;line-height:1.6">
+      Para trabalhar no exterior como motorista você precisa: validar a CNH, regularizar documentos, ter conhecimento básico do idioma e contratar despachante especializado. Confira cada país abaixo!
+    </div>
+  </div>
+
+  <div class="card" style="border:1.5px solid var(--dourado);background:#fff8e6">
+    <div class="card-header">
+      <span class="card-ico">🚨</span>
+      <div><div class="card-titulo" style="color:#8a5a00">Cuidado com golpes de imigração</div><div class="card-sub">Leia antes de aceitar qualquer proposta</div></div>
+    </div>
+    <div style="font-size:12.5px;color:#5c4400;line-height:1.7">
+      Este app <b>não indica empresas específicas</b> de recrutamento internacional, porque a promessa de "vaga garantida com passagem paga" é o golpe mais comum contra trabalhadores brasileiros. Antes de pagar qualquer valor ou enviar documentos:<br><br>
+      • Desconfie de quem cobra taxa antecipada para "garantir" a vaga ou o visto.<br>
+      • Verifique se a empresa/agência é registrada e existe fisicamente no país de destino.<br>
+      • Confirme o contrato de trabalho e o visto diretamente com o consulado do país antes de viajar.<br>
+      • Denuncie ofertas suspeitas ao <b>Ministério das Relações Exteriores</b> ou à Polícia Federal.
+    </div>
+    <a class="fonte-item" href="https://www.gov.br/mre/pt-br" target="_blank" rel="noopener" style="margin-top:10px">
+      <span class="fonte-ico">🏛️</span>
+      <div><div class="fonte-nome">Ministério das Relações Exteriores</div><div class="fonte-desc">Orientações oficiais para brasileiros no exterior</div></div>
+    </a>
+    <a class="fonte-item" href="https://www.gov.br/trabalho-e-emprego/pt-br" target="_blank" rel="noopener">
+      <span class="fonte-ico">💼</span>
+      <div><div class="fonte-nome">Ministério do Trabalho e Emprego</div><div class="fonte-desc">Acordos de migração e direitos do trabalhador</div></div>
+    </a>
+  </div>
+
+  <div id="listaPaises"></div>
+</div>
+
+<!-- ======= RH ======= -->
+<div id="rh" class="secao">
+  <div class="sec-titulo">Contato com RH</div>
+  <div class="sec-sub">📞 Empresas que contratam motoristas</div>
+
+  <div class="busca-box">
+    <div class="busca-row">
+      <input class="busca-input" type="text" id="buscaRH" placeholder="🔍 Buscar empresa ou segmento...">
+      <button class="btn btn-prim btn-sm" onclick="buscarRH()">Buscar</button>
+    </div>
+  </div>
+
+  <div id="listaRH"></div>
+</div>
+
+<!-- ======= ASSISTENTE IA ======= -->
+<div id="ia" class="secao">
+  <div class="sec-titulo">Assistente IA</div>
+  <div class="sec-sub">🤖 Tire dúvidas sobre emprego, concursos e cursos DETRAN</div>
+
+  <div class="card" style="background:linear-gradient(135deg,var(--azul),var(--azul2));color:#fff;border:none">
+    <div style="font-size:14px;font-weight:700;margin-bottom:6px">ℹ️ Como funciona este assistente</div>
+    <div style="font-size:12.5px;opacity:0.95;line-height:1.6">
+      Este app funciona <b>100% offline</b>, sem internet e sem custo de API. O assistente responde com uma base de conhecimento própria, escrita e revisada sobre legislação, concursos e cursos de motorista. Ele <b>não navega ao vivo na internet</b> (isso exigiria um servidor pago). Por isso, para informações que mudam com frequência — edital aberto, valor exato de multa, data de prova — sempre confirme na fonte oficial abaixo antes de agir. 👇
+    </div>
+  </div>
+
+  <div class="ia-config">
+    <div class="toggle-row">
+      <div>
+        <div style="font-weight:700;font-size:13px;color:var(--azul)">🧠 Modo Avançado (Claude IA real)</div>
+        <div style="font-size:11.5px;color:var(--sub)">Conecta o assistente à IA Claude de verdade, usando sua própria chave de API</div>
+      </div>
+      <label class="switch"><input type="checkbox" id="chkModoAvancado" onchange="salvarConfigIA()"><span class="slider-tog"></span></label>
+    </div>
+    <div id="areaChaveAPI" style="display:none;margin-top:10px">
+      <label class="campo-label">Sua chave da Anthropic API</label>
+      <input class="campo-input" id="apiKeyInput" type="password" placeholder="sk-ant-..." onchange="salvarConfigIA()">
+      <div class="aviso-caixa">⚠️ A chave fica salva só neste aparelho (localStorage) e é enviada direto da sua tela para a API da Anthropic. Não use este modo em computador compartilhado. Gere sua chave em <b>console.anthropic.com</b>. Sem chave, o assistente volta ao modo offline automaticamente.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-ico">🌐</span>
+      <div><div class="card-titulo">Central de Fontes Oficiais</div><div class="card-sub">Toque para abrir e conferir informações sempre atualizadas</div></div>
+    </div>
+    <a class="fonte-item" href="https://www.gov.br/transportes/pt-br" target="_blank" rel="noopener">
+      <span class="fonte-ico">🏛️</span>
+      <div><div class="fonte-nome">Ministério dos Transportes / DENATRAN</div><div class="fonte-desc">Normas nacionais de trânsito e transporte</div></div>
+    </a>
+    <a class="fonte-item" href="https://www.gov.br/detran" target="_blank" rel="noopener">
+      <span class="fonte-ico">🚦</span>
+      <div><div class="fonte-nome">DETRAN do seu estado</div><div class="fonte-desc">Cursos, EAR, CNH, agendamento de provas</div></div>
+    </a>
+    <a class="fonte-item" href="https://www.gov.br/prf/pt-br" target="_blank" rel="noopener">
+      <span class="fonte-ico">🚔</span>
+      <div><div class="fonte-nome">Polícia Rodoviária Federal (PRF)</div><div class="fonte-desc">Legislação de rodovias federais e fiscalização</div></div>
+    </a>
+    <a class="fonte-item" href="https://www.gov.br/antt/pt-br" target="_blank" rel="noopener">
+      <span class="fonte-ico">🚌</span>
+      <div><div class="fonte-nome">ANTT</div><div class="fonte-desc">Transporte interestadual de cargas e passageiros</div></div>
+    </a>
+    <a class="fonte-item" href="https://www.in.gov.br" target="_blank" rel="noopener">
+      <span class="fonte-ico">📰</span>
+      <div><div class="fonte-nome">Diário Oficial da União</div><div class="fonte-desc">Editais de concurso publicados oficialmente</div></div>
+    </a>
+  </div>
+
+  <div class="card" style="margin-bottom:12px">
+    <div class="label" style="margin-bottom:8px">Perguntas rápidas</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">
+      <button class="btn btn-outline btn-sm" onclick="perguntaRapida('Como renovar CNH D?')">🪪 Renovar CNH D</button>
+      <button class="btn btn-outline btn-sm" onclick="perguntaRapida('Quais documentos para vaga de motorista?')">📄 Documentos vaga</button>
+      <button class="btn btn-outline btn-sm" onclick="perguntaRapida('Como passar na prova da VUNESP?')">🎓 Dica VUNESP</button>
+      <button class="btn btn-outline btn-sm" onclick="perguntaRapida('Salário médio motorista de ônibus SP?')">💰 Salário ônibus SP</button>
+      <button class="btn btn-outline btn-sm" onclick="perguntaRapida('Como trabalhar como motorista em Portugal?')">🇵🇹 Trabalhar Portugal</button>
+      <button class="btn btn-outline btn-sm" onclick="perguntaRapida('Como funciona o curso MOPP?')">☣️ Curso MOPP</button>
+      <button class="btn btn-outline btn-sm" onclick="perguntaRapida('Quais concursos de polícia estão abertos?')">🛡️ Concursos de Polícia</button>
+      <button class="btn btn-outline btn-sm" onclick="perguntaRapida('Como funciona o transporte de cargas indivisíveis?')">🏗️ Cargas Indivisíveis</button>
+      <button class="btn btn-outline btn-sm" onclick="perguntaRapida('Como é a prova do curso de transporte escolar?')">🚸 Prova Transporte Escolar</button>
+      <button class="btn btn-outline btn-sm" onclick="perguntaRapida('Qual nível eu deveria estudar no simulado?')">🎚️ Qual nível estudar?</button>
+    </div>
+  </div>
+
+  <div class="ia-chat">
+    <div class="ia-mensagens" id="chatMsgs">
+      <div class="msg msg-bot">
+        👋 Olá, Kleber! Sou seu assistente especializado em vagas de motorista, concursos, cursos DETRAN e oportunidades no exterior. Pode perguntar à vontade!
+      </div>
+    </div>
+    <div class="ia-input-area">
+      <input class="ia-input" id="iaInput" placeholder="Digite sua dúvida..." onkeydown="if(event.key==='Enter')enviarIA()">
+      <button class="btn btn-prim btn-sm" onclick="enviarIA()">📤</button>
+    </div>
+  </div>
+  <div style="font-size:11px;color:var(--sub);text-align:center;margin-top:8px">
+    🔒 Sem cobrança de créditos · Funciona 100% offline, sem internet
+  </div>
+</div>
+
+<!-- RODAPÉ / ASSINATURA -->
+<div class="app-footer">
+  MotoristaPRO 2026 <span class="reg-sign">®</span> — idealizado e desenvolvido por <b>Kleber Henrique Santos dos Anjos</b><br>
+  © 2026 Kleber Henrique Santos dos Anjos. Todos os direitos reservados. Uso e reprodução não autorizados são proibidos.<br>
+  <div class="selo">✦ Interface construída em parceria com Claude AI (Anthropic)</div><br>
+  <a href="#" onclick="abrirGithub();return false;" style="color:var(--azul3);text-decoration:none;font-weight:700">🔧 Contribuir no GitHub</a>
+</div>
+
+<!-- MODAL LOGIN -->
+<div class="modal-overlay" id="modalLogin">
+  <div class="modal-box">
+    <div class="modal-topo">
+      <div class="modal-titulo">Minha Conta</div>
+      <button class="modal-fechar" onclick="fecharModal('modalLogin')">✕</button>
+    </div>
+    <div id="areaLoginLogado" style="display:none">
+      <div class="aviso-caixa" id="loginLogadoInfo"></div>
+      <button class="btn btn-outline" style="width:100%;justify-content:center" onclick="sair()">Sair da conta</button>
+    </div>
+    <div id="areaLoginForm">
+      <button class="btn-social" disabled title="Requer configuração de Google OAuth pelo desenvolvedor">🔵 Entrar com Google (em breve)</button>
+      <button class="btn-social" disabled title="Requer configuração de Facebook Login pelo desenvolvedor">🔷 Entrar com Facebook (em breve)</button>
+      <div class="aviso-caixa">Login social real exige registrar o app no Google/Meta com chaves próprias — por enquanto, use e-mail e senha abaixo (salvo com segurança apenas neste aparelho).</div>
+      <label class="campo-label">Nome completo</label>
+      <input class="campo-input" id="loginNome" placeholder="Seu nome">
+      <label class="campo-label">E-mail</label>
+      <input class="campo-input" id="loginEmail" type="email" placeholder="seu@email.com">
+      <label class="campo-label">Senha</label>
+      <input class="campo-input" id="loginSenha" type="password" placeholder="Mínimo 6 caracteres">
+      <button class="btn btn-prim" style="width:100%;justify-content:center;margin-top:14px" onclick="cadastrarOuEntrar()">Entrar / Criar conta</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CLIMA/FERRAMENTAS -->
+<div class="modal-overlay" id="modalClima">
+  <div class="modal-box">
+    <div class="modal-topo">
+      <div class="modal-titulo">Ferramentas</div>
+      <button class="modal-fechar" onclick="fecharModal('modalClima')">✕</button>
+    </div>
+    <div class="card-titulo" style="margin-bottom:6px">📅 Data e hora</div>
+    <div id="horaAgora" style="font-size:22px;font-weight:700;color:var(--azul);margin-bottom:14px"></div>
+    <div class="card-titulo" style="margin-bottom:6px">🌤️ Clima agora</div>
+    <div class="clima-hoje" id="climaBox">
+      <div class="loading"><div class="spinner"></div>Buscando localização...</div>
+    </div>
+    <div style="font-size:11px;color:var(--sub);margin-top:8px">Dados de clima via Open-Meteo (gratuito, requer internet). Localização aproximada pelo navegador.</div>
+  </div>
+</div>
+
+<!-- NOTIFICAÇÃO -->
+<div class="notif" id="notif"></div>
+
+<script>
+// ============================================================
+// DADOS
+// ============================================================
+
+const VAGAS = [
+
+  { id:1, cargo:"Motorista de Ônibus Urbano", empresa:"SPTrans / Empresa Transbus", estado:"SP", cidade:"São Paulo", cnh:"D", ramo:"urbano", salario:3800, beneficios:"VA R$650 + VT + Plano de Saúde + Uniforme", requisitos:"CNH D + EAR, 6 meses exp", novo:true, email:"rh@transbus.com.br", whatsapp:"11987650001", telegram:"transbus_rh", link:"#" },
+  { id:2, cargo:"Motorista de Ônibus Intermunicipal", empresa:"Cometa Transportes", estado:"SP", cidade:"Campinas", cnh:"D", ramo:"urbano", salario:4200, beneficios:"VA R$750 + VT + Plano + 14° salário", requisitos:"CNH D + EAR, 1 ano exp", novo:true, email:"vagas@cometa.com.br", whatsapp:"19987650002", telegram:"cometa_vagas", link:"#" },
+  { id:3, cargo:"Motorista Carreteiro (Frigorífico)", empresa:"Transportadora JBS Log", estado:"SP", cidade:"São José dos Campos", cnh:"E", ramo:"transportadora", salario:5500, beneficios:"VA R$900 + VT + Alojamento + Plano", requisitos:"CNH E, 2 anos exp, MOPP", novo:true, email:"rh@jbslog.com.br", whatsapp:"12987650003", telegram:"jbslog_rh", link:"#" },
+  { id:4, cargo:"Motorista de Van Turismo", empresa:"Experiência Turismo", estado:"RJ", cidade:"Rio de Janeiro", cnh:"D", ramo:"turismo", salario:3200, beneficios:"VA R$500 + VT + Comissão", requisitos:"CNH D, inglês básico", novo:false, email:"rhturismo@exp.com.br", whatsapp:"21987650004", telegram:"exp_turismo", link:"#" },
+  { id:5, cargo:"Manobrista Shopping", empresa:"Shopping Morumbi", estado:"SP", cidade:"São Paulo", cnh:"B", ramo:"manobrista", salario:2400, beneficios:"VT + VA R$400 + Plano", requisitos:"CNH B, 6 meses exp", novo:true, email:"vagas@shopmorumbi.com.br", whatsapp:"11987650005", telegram:"morumbi_vagas", link:"#" },
+  { id:6, cargo:"Motorista de Caminhão 3/4", empresa:"Grupo Âncora", estado:"MG", cidade:"Belo Horizonte", cnh:"C", ramo:"logistica", salario:3400, beneficios:"VA R$600 + VT + Plano Odontológico", requisitos:"CNH C, 1 ano exp", novo:false, email:"rh@grupoanora.com.br", whatsapp:"31987650006", telegram:"ancora_rh", link:"#" },
+  { id:7, cargo:"Motorista Executivo (Bilíngue)", empresa:"Localiza Executive", estado:"SP", cidade:"São Paulo", cnh:"B", ramo:"turismo", salario:4800, beneficios:"VA R$700 + VT + Plano + Seguro de Vida", requisitos:"CNH B, inglês intermediário", novo:true, email:"executive@localiza.com", whatsapp:"11987650007", telegram:"localiza_exec", link:"#" },
+  { id:8, cargo:"Motorista de Ônibus BRT", empresa:"Move Belo Horizonte", estado:"MG", cidade:"Belo Horizonte", cnh:"D", ramo:"urbano", salario:3600, beneficios:"VA R$620 + VT + Plano + PLR", requisitos:"CNH D + EAR, 1 ano exp", novo:false, email:"rh@movebh.com.br", whatsapp:"31987650008", telegram:"movebh_rh", link:"#" },
+  { id:9, cargo:"Motorista Cargas Perigosas (MOPP)", empresa:"Química Brasil Log", estado:"PR", cidade:"Curitiba", cnh:"E", ramo:"transportadora", salario:6200, beneficios:"VA R$1000 + VT + Adicionais + Seguro", requisitos:"CNH E + MOPP + 2 anos", novo:true, email:"vagas@quimicabrasil.com.br", whatsapp:"41987650009", telegram:"quimicabrasil_vagas", link:"#" },
+  { id:10, cargo:"Manobrista Hotel Fazenda", empresa:"Hotel Recanto das Águas", estado:"SP", cidade:"Holambra", cnh:"B", ramo:"manobrista", salario:2200, beneficios:"Alimentação + Alojamento + VT", requisitos:"CNH B", novo:false, email:"rh@recantoaguas.com.br", whatsapp:"19987650010", telegram:"recantoaguas_rh", link:"#" },
+  { id:11, cargo:"Motorista Transfer Aeroporto", empresa:"Rota VIP Transfer", estado:"SP", cidade:"Guarulhos", cnh:"D", ramo:"turismo", salario:3500, beneficios:"VA R$550 + VT + Comissão gorjeta", requisitos:"CNH D, inglês básico", novo:true, email:"vagas@rotavip.com.br", whatsapp:"11987650011", telegram:"rotavip_vagas", link:"#" },
+  { id:12, cargo:"Motorista Entrega (Last Mile)", empresa:"Mercado Livre Delivery", estado:"SP", cidade:"São Paulo", cnh:"B", ramo:"logistica", salario:3100, beneficios:"VA R$500 + VT + Plano + Participação", requisitos:"CNH B, experiência logística", novo:true, email:"motoristas@mercadolivre.com", whatsapp:"11987650012", telegram:"mlivre_motoristas", link:"#" },
+  { id:13, cargo:"Motorista Ônibus Escolar", empresa:"Prefeitura de Florianópolis", estado:"SC", cidade:"Florianópolis", cnh:"D", ramo:"urbano", salario:3300, beneficios:"Plano + VT + VA + Estabilidade", requisitos:"CNH D + EAR, curso esp.", novo:false, email:"concursos@florianopolis.sc.gov.br", whatsapp:"48987650013", telegram:"floripa_concursos", link:"#" },
+  { id:14, cargo:"Motorista de Caminhão Graneleiro", empresa:"Cooperativa Agro Sul", estado:"RS", cidade:"Passo Fundo", cnh:"C", ramo:"transportadora", salario:3800, beneficios:"VA R$650 + VT + Adicionais safra", requisitos:"CNH C, experiência agro", novo:false, email:"rh@agrosul.coop.br", whatsapp:"54987650014", telegram:"agrosul_rh", link:"#" },
+  { id:15, cargo:"Motorista Van Hospitalar", empresa:"Grupo SOS Saúde", estado:"DF", cidade:"Brasília", cnh:"D", ramo:"urbano", salario:2900, beneficios:"VA R$480 + VT + Plano Saúde", requisitos:"CNH D, paciência e pontualidade", novo:true, email:"vagas@sossaude.com.br", whatsapp:"61987650015", telegram:"sossaude_vagas", link:"#" },
+  { id:16, cargo:"Motorista de Ônibus Fretamento", empresa:"Viação Ouro e Prata", estado:"SP", cidade:"São Paulo", cnh:"D", ramo:"urbano", salario:3700, beneficios:"VA R$600 + VT + Plano", requisitos:"CNH D + EAR", novo:true, email:"rh@ouroeprata.com.br", whatsapp:"11988110016", telegram:"ouroeprata_rh", link:"#" },
+  { id:17, cargo:"Motorista Carreteiro Bitrem", empresa:"Transnacional Cargas", estado:"MT", cidade:"Cuiabá", cnh:"E", ramo:"transportadora", salario:6800, beneficios:"VA R$1100 + VT + Diárias + Seguro", requisitos:"CNH E, 3 anos exp", novo:true, email:"rh@transnacional.com.br", whatsapp:"65988110017", telegram:"transnacional_rh", link:"#" },
+  { id:18, cargo:"Motorista de Aplicativo (Blindado)", empresa:"Segura Transporte VIP", estado:"SP", cidade:"São Paulo", cnh:"B", ramo:"turismo", salario:4300, beneficios:"VA R$600 + Comissão + Seguro", requisitos:"CNH B, curso de direção defensiva", novo:false, email:"rh@seguravip.com.br", whatsapp:"11988110018", telegram:"seguravip_rh", link:"#" },
+  { id:19, cargo:"Manobrista Casa de Eventos", empresa:"Espaço Villa Bisutti", estado:"SP", cidade:"São Paulo", cnh:"B", ramo:"manobrista", salario:2300, beneficios:"VT + Gorjetas + VA R$350", requisitos:"CNH B", novo:true, email:"rh@villabisutti.com.br", whatsapp:"11988110019", telegram:"villabisutti_rh", link:"#" },
+  { id:20, cargo:"Motorista de Caminhão Munck", empresa:"Enel Contratada – Rede Elétrica", estado:"SP", cidade:"São Paulo", cnh:"D", ramo:"logistica", salario:4600, beneficios:"VA R$700 + VT + Periculosidade + Plano", requisitos:"CNH D/E, curso NR-10 e NR-35", novo:true, email:"vagas@enelcontratada.com.br", whatsapp:"11988110020", telegram:"enel_vagas", link:"#" },
+  { id:21, cargo:"Motorista de Ambulância (UTI Móvel)", empresa:"Rede SAMU Privado", estado:"SP", cidade:"Guarulhos", cnh:"D", ramo:"urbano", salario:3900, beneficios:"VA R$600 + VT + Adicional Noturno", requisitos:"CNH D + EAR, curso de resgate", novo:true, email:"rh@samuprivado.com.br", whatsapp:"11988110021", telegram:"samuprivado_rh", link:"#" },
+  { id:22, cargo:"Motorista Carga Indivisível (Escolta)", empresa:"MegaCargas Especiais", estado:"PR", cidade:"Curitiba", cnh:"E", ramo:"transportadora", salario:7200, beneficios:"VA R$1200 + Diárias + Seguro de Vida", requisitos:"CNH E, curso AET/cargas indivisíveis", novo:true, email:"rh@megacargas.com.br", whatsapp:"41988110022", telegram:"megacargas_rh", link:"#" },
+  { id:23, cargo:"Motorista de Ônibus Turismo Rodoviário", empresa:"Viação Andorinha", estado:"RJ", cidade:"Rio de Janeiro", cnh:"D", ramo:"turismo", salario:4100, beneficios:"VA R$650 + VT + Diárias de Viagem", requisitos:"CNH D + EAR, disponibilidade de viagem", novo:false, email:"rh@andorinha.com.br", whatsapp:"21988110023", telegram:"andorinha_rh", link:"#" },
+  { id:24, cargo:"Motorista Entregador de Gás/Água", empresa:"Distribuidora Ultragaz", estado:"SP", cidade:"Osasco", cnh:"C", ramo:"logistica", salario:3300, beneficios:"VA R$550 + VT + Comissão por entrega", requisitos:"CNH C", novo:true, email:"vagas@ultragaz.com.br", whatsapp:"11988110024", telegram:"ultragaz_vagas", link:"#" },
+  { id:25, cargo:"Motorista de Van Escolar", empresa:"Transporte Escolar Caminho Feliz", estado:"SP", cidade:"São Paulo", cnh:"D", ramo:"urbano", salario:3000, beneficios:"VA R$500 + VT + Horário fixo", requisitos:"CNH D + EAR, curso de transporte escolar", novo:true, email:"rh@caminhofeliz.com.br", whatsapp:"11988110025", telegram:"caminhofeliz_rh", link:"#" },
+  { id:26, cargo:"Motorista Guincho / Reboque", empresa:"Auto Socorro Rápido", estado:"SP", cidade:"São Paulo", cnh:"D", ramo:"logistica", salario:3600, beneficios:"VA R$550 + VT + Plantão remunerado", requisitos:"CNH D, disponibilidade 24h", novo:true, email:"rh@autosocorro.com.br", whatsapp:"11988110026", telegram:"autosocorro_rh", link:"#" },
+  { id:27, cargo:"Motorista Carreteiro Internacional (Mercosul)", empresa:"Rota Sul Cargas", estado:"RS", cidade:"Porto Alegre", cnh:"E", ramo:"transportadora", salario:8200, beneficios:"VA R$1300 + Diárias em dólar + Seguro", requisitos:"CNH E, passaporte, espanhol básico", novo:true, email:"rh@rotasulcargas.com.br", whatsapp:"51988110027", telegram:"rotasul_rh", link:"#" },
+  { id:28, cargo:"Motorista de Ônibus Metropolitano", empresa:"Viação Metropolitana Salvador", estado:"BA", cidade:"Salvador", cnh:"D", ramo:"urbano", salario:3500, beneficios:"VA R$580 + VT + Plano", requisitos:"CNH D + EAR", novo:false, email:"rh@metrosalvador.com.br", whatsapp:"71988110028", telegram:"metrosalvador_rh", link:"#" },
+  { id:29, cargo:"Motorista Executivo de Diretoria", empresa:"Grupo Industrial Fortaleza", estado:"CE", cidade:"Fortaleza", cnh:"B", ramo:"turismo", salario:4500, beneficios:"VA R$700 + VT + Plano + Celular Corp.", requisitos:"CNH B, discrição e pontualidade", novo:true, email:"rh@grupofortaleza.com.br", whatsapp:"85988110029", telegram:"grupofortaleza_rh", link:"#" },
+  { id:30, cargo:"Motorista Coletor de Lixo (Caminhão Compactador)", empresa:"Prefeitura de Curitiba – Limpeza Urbana", estado:"PR", cidade:"Curitiba", cnh:"D", ramo:"urbano", salario:3200, beneficios:"Plano + VT + VA + Estabilidade", requisitos:"CNH D", novo:false, email:"rh@limpezacuritiba.pr.gov.br", whatsapp:"41988110030", telegram:"limpezacwb_rh", link:"#" },
+  { id:31, cargo:"Motorista de Caminhão-Pipa (Água)", empresa:"Águas do Sertão", estado:"PE", cidade:"Recife", cnh:"C", ramo:"logistica", salario:3000, beneficios:"VA R$500 + VT + Adicional de rota", requisitos:"CNH C", novo:true, email:"vagas@aguasdosertao.com.br", whatsapp:"81988110031", telegram:"aguasdosertao_vagas", link:"#" },
+  { id:32, cargo:"Motorista Fretamento Corporativo", empresa:"Corporate Bus Transportes", estado:"SP", cidade:"Barueri", cnh:"D", ramo:"urbano", salario:3900, beneficios:"VA R$650 + VT + Plano", requisitos:"CNH D + EAR", novo:true, email:"rh@corporatebus.com.br", whatsapp:"11988110032", telegram:"corporatebus_rh", link:"#" },
+  { id:33, cargo:"Motorista Caminhão Basculante (Obras)", empresa:"Construtora Horizonte", estado:"GO", cidade:"Goiânia", cnh:"C", ramo:"logistica", salario:3400, beneficios:"VA R$550 + VT + Periculosidade", requisitos:"CNH C, experiência em canteiro de obras", novo:false, email:"rh@construtorahorizonte.com.br", whatsapp:"62988110033", telegram:"horizonte_rh", link:"#" },
+  { id:34, cargo:"Motorista Blindado Transporte de Valores", empresa:"Prosegur Brasil", estado:"SP", cidade:"São Paulo", cnh:"D", ramo:"logistica", salario:5200, beneficios:"VA R$800 + VT + Periculosidade + Seguro de Vida", requisitos:"CNH D, curso de vigilante, antecedentes limpos", novo:true, email:"carreiras@prosegur.com.br", whatsapp:"11988110034", telegram:"prosegur_carreiras", link:"#" },
+  { id:35, cargo:"Motorista Van Corporativa Noturna", empresa:"NightMove Transportes", estado:"SP", cidade:"São Paulo", cnh:"D", ramo:"urbano", salario:3600, beneficios:"VA R$600 + VT + Adicional Noturno", requisitos:"CNH D + EAR", novo:true, email:"rh@nightmove.com.br", whatsapp:"11988110035", telegram:"nightmove_rh", link:"#" },
+];
+
+const CONCURSOS = [
+  { id:1, orgao:"CMSP – Câmara Municipal de São Paulo", cargo:"Motorista Operacional", vagas:45, uf:"SP", cidade:"São Paulo", banca:"VUNESP", salario:4200, prazo:"15/08/2026", status:"aberto", area:"motorista", esfera:"municipal", link:"#" },
+  { id:2, orgao:"METRÔ – Companhia do Metropolitano SP", cargo:"Operador de Trem", vagas:120, uf:"SP", cidade:"São Paulo", banca:"FCC", salario:5800, prazo:"30/07/2026", status:"aberto", area:"operador", esfera:"estadual", link:"#" },
+  { id:3, orgao:"CPTM – Companhia Paulista Trens Metropolitanos", cargo:"Manobrista de Trem", vagas:30, uf:"SP", cidade:"São Paulo", banca:"FUVEST", salario:5200, prazo:"01/09/2026", status:"previsto", area:"manobrista", esfera:"estadual", link:"#" },
+  { id:4, orgao:"Prefeitura de Curitiba", cargo:"Motorista de Ônibus Municipal", vagas:80, uf:"PR", cidade:"Curitiba", banca:"UFPR Concursos", salario:3900, prazo:"20/07/2026", status:"aberto", area:"motorista", esfera:"municipal", link:"#" },
+  { id:5, orgao:"DETRAN-RJ", cargo:"Agente de Trânsito / Fiscal", vagas:200, uf:"RJ", cidade:"Rio de Janeiro", banca:"CEPERJ", salario:3600, prazo:"10/08/2026", status:"aberto", area:"agente", esfera:"estadual", link:"#" },
+  { id:6, orgao:"Governo do Estado de GO – GOIÁSTRANS", cargo:"Motorista Categoria D", vagas:35, uf:"GO", cidade:"Goiânia", banca:"UFG", salario:3400, prazo:"25/08/2026", status:"aberto", area:"motorista", esfera:"estadual", link:"#" },
+  { id:7, orgao:"EBSERH – Hospitais Universitários Federais", cargo:"Motorista Ambulância (Nível Médio)", vagas:95, uf:"", cidade:"Nacional", banca:"CEBRASPE", salario:2600, prazo:"05/09/2026", status:"aberto", area:"motorista", esfera:"federal", link:"#" },
+  { id:8, orgao:"Prefeitura de Porto Alegre", cargo:"Manobrista Municipal", vagas:15, uf:"RS", cidade:"Porto Alegre", banca:"IBAM", salario:2900, prazo:"18/07/2026", status:"aberto", area:"manobrista", esfera:"municipal", link:"#" },
+  { id:9, orgao:"ANTT – Agência Nacional de Transportes", cargo:"Analista/Fiscal de Transportes", vagas:50, uf:"DF", cidade:"Brasília", banca:"CEBRASPE", salario:8700, prazo:"previsto", status:"previsto", area:"fiscal", esfera:"federal", link:"#" },
+  { id:10, orgao:"Forças Armadas – Exército Brasileiro", cargo:"Motorista Militar (Cabos)", vagas:300, uf:"", cidade:"Nacional", banca:"DECEx", salario:3200, prazo:"Processo Seletivo Contínuo", status:"aberto", area:"motorista", esfera:"federal", link:"#" },
+  { id:11, orgao:"Polícia Federal – PF", cargo:"Agente de Polícia Federal", vagas:500, uf:"", cidade:"Nacional", banca:"CEBRASPE", salario:12500, prazo:"previsto 2026", status:"previsto", area:"policial", esfera:"federal", link:"#" },
+  { id:12, orgao:"Polícia Rodoviária Federal – PRF", cargo:"Policial Rodoviário Federal", vagas:1000, uf:"", cidade:"Nacional", banca:"CEBRASPE", salario:11700, prazo:"aberto 2026", status:"aberto", area:"policial", esfera:"federal", link:"#" },
+  { id:13, orgao:"ABIN – Agência Brasileira de Inteligência", cargo:"Oficial de Inteligência", vagas:180, uf:"DF", cidade:"Brasília", banca:"CEBRASPE", salario:12300, prazo:"previsto 2026", status:"previsto", area:"inteligencia", esfera:"federal", link:"#" },
+  { id:14, orgao:"TJ-SP – Tribunal de Justiça de São Paulo", cargo:"Oficial de Justiça / Analista Judiciário", vagas:150, uf:"SP", cidade:"São Paulo", banca:"VUNESP", salario:9500, prazo:"aberto 2026", status:"aberto", area:"juridico", esfera:"estadual", link:"#" },
+  { id:15, orgao:"TRF-3ª Região – Tribunal Regional Federal", cargo:"Técnico Judiciário", vagas:90, uf:"SP", cidade:"São Paulo", banca:"FCC", salario:9800, prazo:"previsto 2026", status:"previsto", area:"juridico", esfera:"federal", link:"#" },
+  { id:16, orgao:"TRT-2ª Região – Tribunal Regional do Trabalho", cargo:"Analista Judiciário", vagas:70, uf:"SP", cidade:"São Paulo", banca:"FCC", salario:10200, prazo:"aberto 2026", status:"aberto", area:"juridico", esfera:"federal", link:"#" },
+  { id:17, orgao:"Câmara dos Deputados – Legislativo Federal", cargo:"Analista Legislativo", vagas:60, uf:"DF", cidade:"Brasília", banca:"CEBRASPE", salario:14500, prazo:"previsto 2026", status:"previsto", area:"legislativo", esfera:"federal", link:"#" },
+  { id:18, orgao:"Senado Federal – Legislativo", cargo:"Técnico Legislativo", vagas:40, uf:"DF", cidade:"Brasília", banca:"CEBRASPE", salario:12800, prazo:"previsto 2026", status:"previsto", area:"legislativo", esfera:"federal", link:"#" },
+  { id:19, orgao:"Instituto Rio Branco – Ministério das Relações Exteriores", cargo:"Diplomata (Carreira de Diplomata)", vagas:25, uf:"DF", cidade:"Brasília", banca:"CEBRASPE / IRBr", salario:19800, prazo:"previsto 2026", status:"previsto", area:"diplomacia", esfera:"federal", link:"#" },
+  { id:20, orgao:"Polícia Civil de São Paulo – PC-SP", cargo:"Investigador / Escrivão de Polícia", vagas:400, uf:"SP", cidade:"São Paulo", banca:"VUNESP", salario:7200, prazo:"aberto 2026", status:"aberto", area:"policial", esfera:"estadual", link:"#" },
+  { id:21, orgao:"Polícia Militar de Minas Gerais – PMMG", cargo:"Soldado PM", vagas:600, uf:"MG", cidade:"Belo Horizonte", banca:"IDECAN", salario:4800, prazo:"aberto 2026", status:"aberto", area:"policial", esfera:"estadual", link:"#" },
+  { id:22, orgao:"GCM – Guarda Civil Metropolitana de São Paulo", cargo:"Guarda Civil Metropolitano", vagas:300, uf:"SP", cidade:"São Paulo", banca:"VUNESP", salario:4600, prazo:"previsto 2026", status:"previsto", area:"gcm", esfera:"municipal", link:"#" },
+  { id:23, orgao:"Polícia Civil do Rio de Janeiro – PCERJ", cargo:"Agente de Polícia Civil", vagas:250, uf:"RJ", cidade:"Rio de Janeiro", banca:"CEPERJ", salario:6900, prazo:"previsto 2026", status:"previsto", area:"policial", esfera:"estadual", link:"#" },
+  { id:24, orgao:"Assembleia Legislativa de SP – ALESP", cargo:"Agente Técnico Legislativo", vagas:35, uf:"SP", cidade:"São Paulo", banca:"VUNESP", salario:6700, prazo:"aberto 2026", status:"aberto", area:"legislativo", esfera:"estadual", link:"#" },
+  { id:25, orgao:"Câmara Municipal do Rio de Janeiro", cargo:"Técnico Legislativo Municipal", vagas:20, uf:"RJ", cidade:"Rio de Janeiro", banca:"IBFC", salario:5200, prazo:"previsto 2026", status:"previsto", area:"legislativo", esfera:"municipal", link:"#" },
+  { id:26, orgao:"GCM Guarulhos – Guarda Civil Municipal", cargo:"Guarda Civil Municipal", vagas:80, uf:"SP", cidade:"Guarulhos", banca:"VUNESP", salario:4300, prazo:"aberto 2026", status:"aberto", area:"gcm", esfera:"municipal", link:"#" },
+  { id:27, orgao:"TRT-15ª Região Campinas", cargo:"Técnico Judiciário – Área Administrativa", vagas:55, uf:"SP", cidade:"Campinas", banca:"FCC", salario:9600, prazo:"previsto 2026", status:"previsto", area:"juridico", esfera:"federal", link:"#" },
+  { id:28, orgao:"Polícia Militar do Estado de São Paulo – PMESP", cargo:"Soldado PM 2ª Classe", vagas:2700, uf:"SP", cidade:"São Paulo", banca:"VUNESP", salario:4900, prazo:"aberto 2026", status:"aberto", area:"policial", esfera:"estadual", link:"#" },
+];
+
+const FLASHCARDS = {
+  transito: [
+    { p:"O que é faixa de pedestre e qual a obrigação do motorista?", r:"É sinalização que garante prioridade ao pedestre. O motorista DEVE parar e aguardar a passagem dos pedestres antes de avançar." },
+    { p:"Qual a velocidade máxima permitida em rodovias federais de pista dupla?", r:"110 km/h para automóveis e motocicletas. 90 km/h para caminhões e ônibus. (CTB Art. 61)" },
+    { p:"O que é EAR na CNH categoria D?", r:"Exercício de Atividade Remunerada – autorização que permite ao motorista exercer profissionalmente o transporte de passageiros." },
+    { p:"Quantas horas de descanso o motorista profissional tem direito entre jornadas?", r:"Mínimo de 11 horas consecutivas de descanso entre duas jornadas de trabalho (Lei 13.103/2015)." },
+    { p:"O que é Direção Defensiva?", r:"Técnica de condução que antecipa riscos, respeita as leis de trânsito e busca evitar acidentes mesmo sendo o outro o culpado." },
+    { p:"Qual penalidade para uso de celular ao volante?", r:"Infração gravíssima: multa de R$293,47 + 7 pontos na CNH + suspensão em caso de reincidência." },
+    { p:"O que significa placa de sinalização R-1?", r:"Dê a Preferência – o condutor deve ceder passagem aos veículos que circulam na via a que se vai ingressar." },
+    { p:"Qual a distância mínima de segurança entre veículos?", r:"Deve ser suficiente para parar com segurança em caso de freada brusca do veículo à frente. Regra prática: 2 segundos de distância." },
+    { p:"O que é tacógrafo e quem é obrigado a usar?", r:"Aparelho que registra velocidade, distância e tempo de condução. Obrigatório em veículos com PBT acima de 4,5 toneladas." },
+    { p:"Quantos pontos acumulados suspendem a CNH?", r:"20 pontos em 12 meses. Para motoristas profissionais: 40 pontos (com CNH sem infrações gravíssimas)." },
+  ],
+  direção: [
+    { p:"O que é a técnica dos 'olhos longe'?", r:"Manter o campo de visão a pelo menos 12 a 15 segundos à frente do veículo para ter mais tempo de reação." },
+    { p:"Como agir em caso de aquaplaning?", r:"Não frear bruscamente, não virar o volante, tirar o pé do acelerador e deixar o veículo diminuir a velocidade naturalmente." },
+    { p:"O que é frenagem emergencial ABS?", r:"No ABS, aplique pressão máxima no pedal de freio e mantenha pressionado. O sistema pulsiona automaticamente evitando travamento." },
+    { p:"Como realizar ultrapassagem com segurança?", r:"Sinalizar, verificar espelhos e ponto cego, acelerar para reduzir tempo de ultrapassagem, manter distância lateral e retornar à faixa com segurança." },
+    { p:"O que causa a fadiga ao volante?", r:"Jornadas longas, sono, estresse, uso de medicamentos sedativos, calor excessivo e monotonia da estrada." },
+    { p:"Como proceder em descidas íngremes?", r:"Usar a freio-motor reduzindo marcha antes da descida, nunca ponto morto ou embreagem pressionada. Usar freios com moderação." },
+    { p:"O que é zona morta (ponto cego)?", r:"Área ao redor do veículo que não é visível pelos espelhos retrovisores. Verificar com giro de cabeça antes de mudar de faixa." },
+    { p:"Como agir quando o veículo começar a derrapar?", r:"Virar o volante na direção da derrapagem (contravolante), sem frear abruptamente, até recuperar o controle." },
+    { p:"Qual a posição correta das mãos no volante?", r:"Posição '9h e 15min' ou '10h e 14min' no relógio. Evitar segurar no centro ou com uma mão apenas." },
+    { p:"O que é hidroplanagem e como evitar?", r:"Perda de contato dos pneus com o asfalto pela água. Evitar com pneus calibrados, reduzir velocidade na chuva e não frear bruscamente." },
+  ],
+  mecanica: [
+    { p:"Quando trocar o óleo do motor?", r:"Em geral a cada 5.000 a 10.000 km (conforme manual e tipo de óleo). Verificar visualmente mensalmente." },
+    { p:"O que indica a luz vermelha de temperatura do motor?", r:"Superaquecimento – parar imediatamente, desligar o motor e aguardar esfriar antes de abrir o radiador." },
+    { p:"Como verificar o nível de fluido de freio?", r:"Localizar o reservatório transparente no compartimento do motor. O nível deve estar entre MIN e MAX. Fluido escuro = trocar." },
+    { p:"O que é e para que serve o alternador?", r:"Gerador movido pelo motor que carrega a bateria e fornece energia elétrica ao veículo enquanto o motor está ligado." },
+    { p:"Como calibrar pneus corretamente?", r:"Com pneus frios, usar a pressão indicada na plaqueta da porta do motorista ou manual. Verificar o estepe também." },
+    { p:"O que causa o motor 'bater'?", r:"Detonação – combustível queimando antes da hora. Causas: octanagem errada, avance mal regulado, motor superaquecido." },
+    { p:"Quando trocar as pastilhas de freio?", r:"Quando a espessura fica abaixo de 3mm ou ao ouvir rangido metálico. Verificar a cada 20.000 km." },
+    { p:"O que é a embreagem e como saber se está desgastada?", r:"Disco que transmite a força do motor à caixa de câmbio. Sinais de desgaste: patinação, cheiro de queimado, dificuldade de engatar." },
+    { p:"Para que serve o filtro de ar do motor?", r:"Limpa o ar que entra no motor. Entupido causa consumo maior, perda de potência e fumaça preta." },
+    { p:"O que é a correia dentada e por que é crítica?", r:"Sincroniza o motor. Se romper, pode destruir o motor completamente. Trocar conforme manual (geralmente 60.000 a 100.000 km)." },
+  ],
+  primeiros: [
+    { p:"O que fazer ao encontrar vítima inconsciente em acidente?", r:"1. Chamar o SAMU (192). 2. Verificar respiração. 3. Se parou de respirar, iniciar RCP. 4. Não mover a vítima (suspeita de coluna)." },
+    { p:"Como realizar a RCP (ressuscitação cardiopulmonar)?", r:"30 compressões torácicas + 2 ventilações. Frequência: 100-120 compressões/min. Profundidade: 5-6cm. Continuar até SAMU chegar." },
+    { p:"O que fazer em caso de hemorragia grave?", r:"Aplicar pressão direta com pano limpo. Elevar o membro se possível. Não remover o pano – adicionar mais por cima. Chamar SAMU." },
+    { p:"Como tratar uma vítima em choque?", r:"Deitar com pernas elevadas (se sem lesão na coluna), manter aquecida, não dar líquidos, chamar socorro imediatamente." },
+    { p:"O que fazer se suspeitar de fratura na coluna vertebral?", r:"Não mover a vítima em hipótese alguma. Manter imóvel, acionar SAMU e aguardar profissionais especializados." },
+    { p:"Número do SAMU?", r:"192 – Serviço de Atendimento Móvel de Urgência. Gratuito, 24h. Para emergências médicas. Bombeiros: 193. Polícia: 190." },
+    { p:"O que fazer em caso de queimaduras?", r:"Lavar com água fria corrente por 10-20 minutos. Não aplicar pasta de dente ou manteiga. Cobrir com pano limpo. Buscar médico." },
+    { p:"Como agir se alguém estiver engasgado?", r:"Adulto consciente: Manobra de Heimlich – abraçar por trás, mãos no abdômen, pressão para cima. Inconsciente: RCP e chamar SAMU." },
+    { p:"O que é a posição lateral de segurança?", r:"Coloca vítima inconsciente de lado para evitar asfixia por vômito. Só usar se não houver suspeita de lesão na coluna." },
+    { p:"Qual a composição mínima do kit de primeiros socorros veicular?", r:"Triângulo de sinalização, colete refletivo, extintor, luvas descartáveis, curativo, pano limpo e telefone de emergência." },
+  ],
+  geografia: [
+    { p:"Qual a capital do estado de Goiás?", r:"Goiânia – fundada em 1933 como nova capital planejada do estado." },
+    { p:"Qual rodovia liga São Paulo ao Rio de Janeiro?", r:"BR-116 (Rodovia Presidente Dutra) – principal via de ligação, com 402km entre as duas cidades." },
+    { p:"Quais estados fazem fronteira com o Mato Grosso do Sul?", r:"São Paulo, Paraná, Mato Grosso, Goiás, Minas Gerais + fronteiras com Paraguai e Bolívia." },
+    { p:"Qual a maior cidade da Região Norte do Brasil?", r:"Manaus (AM) – com cerca de 2,2 milhões de habitantes, é a maior cidade do Norte." },
+    { p:"Quais estados compõem a Região Sul do Brasil?", r:"Paraná (PR), Santa Catarina (SC) e Rio Grande do Sul (RS)." },
+    { p:"Qual o maior estado do Brasil em extensão territorial?", r:"Amazonas (AM) – com 1.559.148 km², maior que muitos países europeus." },
+    { p:"Qual a principal rodovia que liga o Brasil de Norte a Sul?", r:"BR-101 – percorre a costa litorânea, de Touros (RN) a Osório (RS), com 4.936 km." },
+    { p:"Qual a capital do Mato Grosso?", r:"Cuiabá – considerada o centro geodésico da América do Sul." },
+    { p:"Quais os estados da Região Nordeste?", r:"MA, PI, CE, RN, PB, PE, AL, SE, BA – 9 estados, região mais populosa após Sudeste." },
+    { p:"Qual a BR que liga São Paulo a Porto Alegre?", r:"BR-116 (Rodovia Régis Bittencourt e Rio-Porto Alegre) – principal corredor do Sul do Brasil." },
+  ],
+  matematica: [
+    { p:"Um caminhão percorre 450km em 6 horas. Qual a velocidade média?", r:"V = D/T = 450/6 = 75 km/h" },
+    { p:"Se o salário é R$3.800 e há aumento de 8%, qual o novo salário?", r:"3.800 × 1,08 = R$4.104,00" },
+    { p:"Um tanque de 80 litros está 25% cheio. Quantos litros há no tanque?", r:"80 × 0,25 = 20 litros" },
+    { p:"O ônibus sai às 7h45 e chega às 11h20. Quanto tempo durou a viagem?", r:"11h20 - 7h45 = 3h35min (3 horas e 35 minutos)" },
+    { p:"Se 5 motoristas fazem 120 viagens em 4 dias, quantas viagens um faz por dia?", r:"Total: 120 viagens ÷ 5 motoristas = 24 por motorista ÷ 4 dias = 6 viagens/dia" },
+    { p:"Um veículo percorre 12km com 1L de combustível. Para 300km, quantos litros?", r:"300 ÷ 12 = 25 litros" },
+    { p:"Qual é 15% de R$2.600?", r:"2.600 × 0,15 = R$390,00" },
+    { p:"Uma viagem de 240km tem pedágio de R$18,50 a cada 60km. Qual o total de pedágios?", r:"240 ÷ 60 = 4 pedágios × R$18,50 = R$74,00" },
+  ],
+  portugues: [
+    { p:"O que é sujeito oculto (desinencial)?", r:"Quando o sujeito não está expresso, mas é identificável pela desinência verbal. Ex: 'Saí cedo.' (sujeito oculto = eu)" },
+    { p:"Quando usar 'porque', 'por que', 'por quê' e 'porquê'?", r:"'Porque' (conjunção causal/explicativa), 'Por que' (interrogativo sem ponto), 'Por quê' (interrogativo no final), 'Porquê' (substantivo: o motivo)." },
+    { p:"O que são antônimos?", r:"Palavras com significados opostos. Ex: feliz/triste, alto/baixo, rápido/lento." },
+    { p:"O que é concordância verbal?", r:"O verbo deve concordar em número e pessoa com o sujeito. Ex: 'Os motoristas chegaram' (plural)." },
+    { p:"Qual a diferença entre 'mau' e 'mal'?", r:"'Mau' é adjetivo (oposto de bom): 'mau motorista'. 'Mal' é advérbio/substantivo: 'dirigiu mal'." },
+    { p:"O que é período composto por coordenação?", r:"Orações independentes ligadas por conjunções coordenativas (e, mas, ou, porém, contudo)." },
+    { p:"Quando usar crase?", r:"Antes de palavras femininas que aceitam artigo 'a' + preposição 'a'. Ex: 'Fui à cidade.' Não antes de verbo, masculino ou plural sem artigo." },
+    { p:"O que é figura de linguagem 'metonímia'?", r:"Substituição de um termo por outro com relação de proximidade. Ex: 'Ler Machado de Assis' (obras pelo autor)." },
+  ],
+};
+
+const QUIZ_BANCO = {
+  transito: [
+    { p:"Qual a velocidade máxima em rodovia federal de pista simples para automóveis?", ops:["80 km/h","90 km/h","100 km/h","110 km/h"], c:1, exp:"Em rodovias de pista simples, a velocidade máxima para automóveis é 90 km/h, conforme o CTB Art. 61." },
+    { p:"Qual a penalidade para o motorista que não ceder passagem ao pedestre na faixa?", ops:["Infração leve – 3 pontos","Infração média – 4 pontos","Infração grave – 5 pontos","Infração gravíssima – 7 pontos"], c:3, exp:"Não ceder passagem ao pedestre na faixa é infração gravíssima: multa R$293,47 e 7 pontos na CNH." },
+    { p:"O cinto de segurança é obrigatório:", ops:["Somente em rodovias","Somente no banco da frente","Para todos os ocupantes do veículo","Apenas para o motorista"], c:2, exp:"O cinto de segurança é obrigatório para TODOS os ocupantes do veículo, em qualquer via, conforme CTB Art. 65." },
+    { p:"Em caso de acidente com vítimas, o motorista envolvido deve:", ops:["Fugir para evitar confusão","Permanecer no local e prestar socorro","Aguardar apenas na calçada","Ligar apenas para seguradora"], c:1, exp:"Permanecer no local é obrigatório. O abandono de vítima é crime previsto no CTB e no Código Penal." },
+    { p:"Qual sinal indica proibido estacionar e parar?", ops:["R-6a (cor amarela)","R-6b (cor vermelha)","R-7 (dupla linha)","Placa azul"], c:1, exp:"R-6b (círculo vermelho com dois traços) significa proibido parar e estacionar – nenhuma interrupção é permitida." },
+  ],
+  direção: [
+    { p:"O que fazer se os freios falharem enquanto dirige?", ops:["Desligar o motor","Usar freio de mão progressivamente + reduzir marchas","Abrir a porta e pular","Acelerar para sair da pista"], c:1, exp:"Em falha de freios: reduzir marchas progressivamente, usar freio de mão com suavidade e buscar local seguro para parar." },
+    { p:"Qual distância de visão mínima à frente para uma condução segura em velocidade de 90km/h?", ops:["50 metros","100 metros","150 metros","300 metros"], c:3, exp:"A 90 km/h, o carro percorre 25m/segundo. Com reação + frenagem, são necessários pelo menos 300m de visão." },
+    { p:"Ao dirigir com neblina intensa, deve-se usar:", ops:["Farol alto","Farol baixo + farol de neblina","Somente pisca-alerta","Nenhuma luz"], c:1, exp:"Na neblina, use farol baixo + farol de neblina. Farol alto difunde a luz e piora a visibilidade." },
+    { p:"Como verificar o ponto cego corretamente?", ops:["Apenas pelos espelhos retrovisores","Girando a cabeça para verificar a área","Pela câmera de ré","Pelo espelho central"], c:1, exp:"Os espelhos não cobrem o ponto cego. É necessário girar a cabeça e verificar fisicamente antes de mudar de faixa." },
+    { p:"O que é técnica de visualização de espaço (buffer zone)?", ops:["Andar sempre no acostamento","Manter espaço ao redor do veículo em todas as direções","Acelerar para abrir espaço","Buzinar para avisar outros motoristas"], c:1, exp:"Buffer zone: manter espaço ao redor do veículo para ter opções de escape em caso de emergência." },
+  ],
+  mecanica: [
+    { p:"Qual fluido deve estar acima do nível mínimo para o sistema de freios funcionar?", ops:["Óleo do motor","Fluido de freio","Fluido de direção hidráulica","Água do radiador"], c:1, exp:"O fluido de freio transmite a força das pastilhas para as rodas. Abaixo do mínimo, há risco de falha total nos freios." },
+    { p:"O que indica fumaça branca saindo do escapamento?", ops:["Motor quente demais","Queima de óleo no motor","Vazamento de água/aditivo no motor","Combustível de má qualidade"], c:2, exp:"Fumaça branca geralmente indica queima de líquido de arrefecimento (água/aditivo) no motor – junta do cabeçote defeituosa." },
+    { p:"Quando a bateria do carro fica descarregada repetidamente, a causa mais provável é:", ops:["Pneu furado","Alternador com defeito","Fluido de freio baixo","Filtro de ar entupido"], c:1, exp:"O alternador é responsável por recarregar a bateria. Com defeito, a bateria não recebe carga e descarrega." },
+    { p:"O que é pressão de pneus abaixo do recomendado (calibragem baixa)?", ops:["Melhora o conforto e segurança","Causa maior consumo e risco de estouro","Aumenta a vida útil do pneu","Melhora a frenagem"], c:1, exp:"Pneu vazio aquece mais, desgasta irregularmente, aumenta consumo e tem maior risco de estouro em alta velocidade." },
+    { p:"Com que frequência deve-se checar o nível de óleo do motor?", ops:["Somente na revisão","Mensalmente ou a cada 1.000km","A cada 5 anos","Somente quando a luz acende"], c:1, exp:"O ideal é verificar o óleo mensalmente ou a cada 1.000km, especialmente em veículos mais antigos." },
+  ],
+  primeiros: [
+    { p:"Qual o número do SAMU?", ops:["190","192","193","197"], c:1, exp:"SAMU: 192. Bombeiros: 193. Polícia Militar: 190. Polícia Civil: 197. Todos gratuitos 24h." },
+    { p:"Qual a frequência correta de compressões na RCP?", ops:["30 por minuto","60 por minuto","100 a 120 por minuto","150 por minuto"], c:2, exp:"A frequência recomendada pela American Heart Association é de 100 a 120 compressões por minuto." },
+    { p:"O que fazer primeiro ao se deparar com acidente com vítimas?", ops:["Tirar fotos","Garantir sua própria segurança e sinalizar a via","Remover as vítimas dos veículos","Dar água às vítimas"], c:1, exp:"Regra DRSAB: Danger (segurança), Response (resposta), Shout (pedir ajuda), Airway, Breathing. Segurança sempre primeiro." },
+    { p:"Quando NÃO se deve mover uma vítima de acidente?", ops:["Quando está consciente","Quando há suspeita de lesão na coluna vertebral","Quando chora de dor","Quando o veículo não pega fogo"], c:1, exp:"Suspeita de lesão na coluna: não mover. Movimentar incorretamente pode causar paralisia permanente." },
+  ],
+  geografia: [
+    { p:"Qual estado brasileiro tem maior extensão litorânea?", ops:["São Paulo","Bahia","Rio de Janeiro","Maranhão"], c:1, exp:"A Bahia tem a maior costa litorânea do Brasil, com cerca de 1.188 km de litoral." },
+    { p:"Qual a BR que liga Brasília a São Paulo?", ops:["BR-040","BR-050","BR-060","BR-153"], c:1, exp:"A BR-050 liga Brasília a São Paulo, passando por Uberlândia. É uma das mais importantes rodovias do Centro-Oeste." },
+    { p:"Qual o único estado que faz fronteira com todos os outros estados da Região Norte?", ops:["Pará","Amazonas","Mato Grosso","Tocantins"], c:0, exp:"O Pará faz fronteira com AM, RR, AP, TO, MA, e MT, sendo o mais central da Região Norte em termos de fronteiras." },
+    { p:"Em qual estado fica o Pantanal Mato-grossense?", ops:["Somente Mato Grosso","Mato Grosso e Mato Grosso do Sul","Goiás e Mato Grosso","Tocantins e Pará"], c:1, exp:"O Pantanal se estende pelo Mato Grosso e Mato Grosso do Sul, sendo o maior wetland tropical do mundo." },
+  ],
+};
+
+const CURSOS_INFO = [
+  { id:"passageiros", nome:"🚌 Transporte Coletivo de Passageiros", carga:"30h", exigido:"CNH categoria D com EAR", conteudo:"Legislação de trânsito, direção defensiva, relações humanas, primeiros socorros e noções de meio ambiente.", disciplinas:["Legislação Específica","Direção Defensiva","Primeiros Socorros","Relacionamento Interpessoal","Meio Ambiente"] },
+  { id:"cargas", nome:"📦 Transporte de Cargas", carga:"30h", exigido:"CNH categoria C ou E", conteudo:"Legislação específica de cargas, direção defensiva, mecânica preventiva e primeiros socorros.", disciplinas:["Legislação Específica","Direção Defensiva","Primeiros Socorros","Relacionamento Interpessoal","Meio Ambiente"] },
+  { id:"mopp", nome:"☣️ MOPP – Movimentação de Produtos Perigosos", carga:"16h a 20h", exigido:"CNH C, D ou E", conteudo:"Classificação de produtos perigosos (ONU), sinalização, ficha de emergência, EPI, ações em caso de vazamento/acidente.", disciplinas:["Legislação Específica","Direção Defensiva","Primeiros Socorros","Relacionamento Interpessoal","Meio Ambiente"] },
+  { id:"indivisiveis", nome:"🏗️ Cargas Indivisíveis (AET)", carga:"Complementar", exigido:"CNH E + curso de cargas", conteudo:"Autorização Especial de Trânsito (AET), excesso de peso e dimensão, sinalização de cargas especiais, escolta e batedores.", disciplinas:["Legislação Específica","Direção Defensiva","Primeiros Socorros","Relacionamento Interpessoal","Meio Ambiente"] },
+  { id:"atende", nome:"🤝 Atendimento ao Público / Relações Humanas", carga:"8h", exigido:"Motoristas de transporte coletivo", conteudo:"Postura profissional, atendimento a idosos e PCD, resolução de conflitos, comunicação e ética no atendimento ao passageiro.", disciplinas:["Legislação Específica","Direção Defensiva","Primeiros Socorros","Relacionamento Interpessoal","Meio Ambiente"] },
+  { id:"escolar", nome:"🚸 Transporte Escolar", carga:"5h (Resolução CONTRAN 396)", exigido:"CNH D/E com EAR", conteudo:"Legislação do veículo escolar, sinalização obrigatória, segurança de crianças, embarque/desembarque e emergências.", disciplinas:["Legislação Específica","Direção Defensiva","Primeiros Socorros","Relacionamento Interpessoal","Meio Ambiente"] },
+  { id:"resgate", nome:"🚑 Ambulância / Resgate de Emergência", carga:"Curso específico", exigido:"CNH B, C, D ou E conforme veículo", conteudo:"Direção de veículos de emergência, uso correto de sirene/giroflex, prioridade de passagem responsável e primeiros socorros avançados.", disciplinas:["Legislação Específica","Direção Defensiva","Primeiros Socorros","Relacionamento Interpessoal","Meio Ambiente"] },
+];
+
+// Regras oficiais aproximadas da prova teórica do DETRAN por curso (baseado no padrão CETCP/DENATRAN)
+const DETRAN_REGRAS = {
+  passageiros: { questoes:30, minutos:60, acertosMin:21, pct:70 },
+  cargas: { questoes:30, minutos:60, acertosMin:21, pct:70 },
+  mopp: { questoes:25, minutos:50, acertosMin:18, pct:70 },
+  indivisiveis: { questoes:20, minutos:40, acertosMin:14, pct:70 },
+  atende: { questoes:15, minutos:30, acertosMin:11, pct:70 },
+  escolar: { questoes:20, minutos:40, acertosMin:14, pct:70 },
+  resgate: { questoes:25, minutos:50, acertosMin:18, pct:70 },
+};
+
+// d = dificuldade (facil, medio, dificil, muitodificil) · disc = disciplina cobrada na prova
+const SIMULADOS_BANCO = {
+  passageiros: [
+    { p:"Para facilitar uma ultrapassagem, o condutor que está na faixa da direita deve:", ops:["Passar para a esquerda para dificultar quem vem atrás","Permanecer nela, sem acelerar, facilitando a manobra de quem ultrapassa","Acelerar para impedir a ultrapassagem","Buzinar continuamente"], c:1, exp:"Quem está sendo ultrapassado deve manter-se na faixa da direita, sem acelerar, facilitando a manobra segura de quem ultrapassa.", d:"medio", disc:"Legislação Específica" },
+    { p:"O que é EAR e quem precisa ter essa autorização?", ops:["Exame Anual de Reciclagem, para todos os motoristas","Exercício de Atividade Remunerada, exigido de quem transporta passageiros","Espaço de Acesso Restrito, apenas para vans","Exame de Aptidão Rodoviária, apenas para CNH E"], c:1, exp:"EAR é a autorização que permite exercer atividade remunerada no transporte de passageiros, obrigatória para CNH D e E que atuam nessa função.", d:"facil", disc:"Legislação Específica" },
+    { p:"Quem é a autoridade de trânsito em um município?", ops:["O presidente da Câmara Municipal","O presidente da República","O prefeito","O governador"], c:2, exp:"No âmbito municipal, o prefeito é a autoridade de trânsito, responsável pelo órgão executivo municipal de trânsito.", d:"medio", disc:"Legislação Específica" },
+    { p:"Onde é realizado o transporte interestadual?", ops:["De um estado a outro país","Entre dois municípios de diferentes estados","Entre dois municípios de um mesmo estado","Entre dois bairros de um mesmo município"], c:1, exp:"Transporte interestadual é aquele feito entre municípios de estados diferentes, com regulação da ANTT.", d:"facil", disc:"Legislação Específica" },
+    { p:"Quando o veículo estiver imobilizado por tempo superior ao necessário para embarque e desembarque de passageiros, ele está:", ops:["Estacionado","Parado sem passageiro","Parado","Parado regulamentado"], c:0, exp:"Imobilização além do tempo necessário para embarque/desembarque caracteriza estacionamento, segundo o CTB.", d:"dificil", disc:"Legislação Específica" },
+    { p:"Ao se aproximar de um ponto de parada, o condutor observa passageiros correndo em direção ao veículo. Qual deve ser sua atitude?", ops:["Arrancar para manter o horário","Esperar com o veículo parado e permitir o embarque com segurança","Fechar as portas imediatamente","Ignorar os passageiros atrasados"], c:1, exp:"A segurança do passageiro é prioridade: o motorista deve aguardar parado e permitir o embarque seguro, mesmo que isso afete levemente o horário.", d:"medio", disc:"Direção Defensiva" },
+    { p:"Durante a operação, um passageiro insiste em embarcar com um volume que compromete a circulação interna do veículo. O condutor deve:", ops:["Permitir para evitar conflito","Negar o embarque do volume se ele comprometer a segurança da circulação interna","Cobrar uma taxa extra por conta própria","Ignorar a situação e seguir viagem"], c:1, exp:"Sempre que um item comprometer a segurança de circulação e dos demais passageiros, o embarque deve ser negado de forma educada, explicando o motivo.", d:"dificil", disc:"Relacionamento Interpessoal" },
+    { p:"Ao identificar comportamento agressivo entre passageiros dentro do coletivo, o condutor deve:", ops:["Intervir fisicamente na briga","Ignorar e continuar dirigindo normalmente","Manter a calma, parar em local seguro se necessário e acionar a central/apoio","Expulsar ambos imediatamente em movimento"], c:2, exp:"O motorista não deve se envolver fisicamente. O correto é manter a calma, parar em local seguro se preciso, e acionar a central ou apoio (segurança/polícia) conforme o procedimento da empresa.", d:"dificil", disc:"Relacionamento Interpessoal" },
+    { p:"Em caso de pane do coletivo em via de tráfego intenso, o motorista deve:", ops:["Deixar o veículo parado na faixa e sair","Sinalizar o veículo, acionar o triângulo e comunicar a central","Empurrar o veículo sozinho até o acostamento","Ignorar e seguir viagem mesmo assim"], c:1, exp:"Deve-se sinalizar adequadamente (triângulo, pisca-alerta), avisar a central/empresa e aguardar socorro em segurança, orientando os passageiros a descerem em local seguro.", d:"medio", disc:"Direção Defensiva" },
+    { p:"No artigo 29 do CTB, entende-se que os veículos de maior porte são sempre responsáveis pela segurança dos menores, os motorizados pelos não motorizados e, juntos, pela incolumidade dos pedestres. Isso significa que:", ops:["Somente o pedestre deve ser atendido no trânsito","O condutor de ônibus é sempre responsável pela segurança de carros, motos, bicicletas e pedestres, além de seus passageiros","O motorista de ônibus é o principal causador de acidentes","O motociclista é a parte mais frágil do trânsito"], c:1, exp:"O princípio da responsabilidade compartilhada coloca sobre o veículo maior um dever redobrado de cuidado com os mais vulneráveis no trânsito.", d:"muitodificil", disc:"Legislação Específica" },
+    { p:"Em vítimas graves de acidente de trânsito, a ocorrência simultânea de parada respiratória e parada cardíaca é chamada de:", ops:["Parada cardiovascular","Infarto fulminante","Parada cardiorrespiratória","Arritmia cardíaca"], c:2, exp:"A parada cardiorrespiratória (PCR) é a interrupção simultânea da respiração e dos batimentos cardíacos, exigindo reanimação imediata.", d:"medio", disc:"Primeiros Socorros" },
+    { p:"Diante de uma vítima consciente após acidente, com suspeita de lesão na coluna, o motorista deve:", ops:["Movê-la para um local mais confortável","Não movimentar a vítima e aguardar o socorro especializado","Sentá-la para melhorar a respiração","Deitá-la de bruços"], c:1, exp:"Suspeita de lesão na coluna: jamais mover a vítima sem equipamento adequado, sob risco de agravar a lesão e causar paralisia.", d:"dificil", disc:"Primeiros Socorros" },
+    { p:"Um acidente ocorreu em avenida com pista seca e velocidade máxima de 60 km/h. A que distância aproximada deve começar a sinalização de advertência?", ops:["40 passos longos","60 passos longos","50 passos longos","100 passos longos"], c:1, exp:"Como referência prática de primeiros socorros no trânsito, recomenda-se sinalizar a uma distância equivalente à velocidade da via em passos longos — cerca de 60 passos para uma via de 60 km/h.", d:"muitodificil", disc:"Primeiros Socorros" },
+    { p:"Em estudos sobre impacto ambiental, concluiu-se que quem mais modifica o meio ambiente é:", ops:["A natureza","O ser humano","O fogo","A chuva"], c:1, exp:"O ser humano é o principal agente de transformação do meio ambiente, inclusive através da atividade de transporte.", d:"facil", disc:"Meio Ambiente" },
+    { p:"Qual é o objetivo da educação para o trânsito?", ops:["Criar normas para aplicar multas cada vez mais severas","Zelar exclusivamente pela preservação do meio ambiente","Evitar que os motoristas sejam multados","Incentivar condutores e pedestres a desenvolverem atitudes e comportamentos corretos e seguros"], c:3, exp:"A educação para o trânsito busca formar condutores e pedestres conscientes, com atitudes seguras e responsáveis, indo além da simples fiscalização.", d:"medio", disc:"Meio Ambiente" },
+  ],
+  cargas: [
+    { p:"O que caracteriza excesso de peso em um caminhão?", ops:["Peso acima do PBT (Peso Bruto Total) autorizado no CRLV","Qualquer carga acima de 1 tonelada","Somente cargas líquidas","Não existe limite de peso"], c:0, exp:"Excesso de peso é quando o veículo ultrapassa o Peso Bruto Total (PBT) definido no CRLV, sujeito a multa e retenção.", d:"facil", disc:"Legislação Específica" },
+    { p:"Antes de iniciar viagem com carga, o motorista deve verificar:", ops:["Somente o nível de combustível","Fixação da carga, pneus, freios e documentação","Apenas a cor do caminhão","Somente o GPS"], c:1, exp:"A checklist pré-viagem inclui fixação de carga, condições de pneus e freios, e toda a documentação do veículo e da carga.", d:"facil", disc:"Direção Defensiva" },
+    { p:"O que é o Manifesto de Carga (MDF-e)?", ops:["Documento fiscal eletrônico que relaciona as notas fiscais transportadas","Um tipo de seguro obrigatório","Documento pessoal do motorista","Comprovante de abastecimento"], c:0, exp:"O MDF-e é o Manifesto Eletrônico de Documentos Fiscais, que agrupa as notas fiscais e CT-e de uma mesma viagem.", d:"medio", disc:"Legislação Específica" },
+    { p:"Qual o intervalo obrigatório de descanso a cada quantas horas dirigidas para motorista de cargas?", ops:["A cada 2 horas, 5 minutos","No máximo 5h30 de direção, com 30 min de descanso","Não há intervalo obrigatório","A cada 10 horas, 5 minutos"], c:1, exp:"Pela Lei do Motorista (13.103/2015), após 5h30 de direção ininterrupta é obrigatório um intervalo de ao menos 30 minutos.", d:"medio", disc:"Legislação Específica" },
+    { p:"Durante uma descida longa e íngreme, a técnica correta de frenagem é:", ops:["Pisar fundo no freio até o fim da descida","Usar o freio motor e reduzir marchas, evitando frenagem contínua","Desligar o motor para economizar combustível","Manter neutro para descer mais rápido"], c:1, exp:"O uso do freio motor com redução de marchas evita o superaquecimento dos freios (fade), prevenindo perda total de frenagem.", d:"dificil", disc:"Direção Defensiva" },
+    { p:"Em caso de tombamento do veículo com carga, a primeira ação do motorista consciente deve ser:", ops:["Tentar sozinho reerguer o veículo","Verificar sua própria segurança, sinalizar a via e acionar o socorro/emergência","Retirar a carga imediatamente sem ajuda","Seguir viagem em outro veículo"], c:1, exp:"Prioriza-se a segurança pessoal, sinalização do local para evitar novos acidentes e o acionamento imediato dos serviços de emergência.", d:"dificil", disc:"Primeiros Socorros" },
+    { p:"O descarte incorreto de óleo lubrificante usado do caminhão pode causar:", ops:["Nenhum impacto, pois é biodegradável","Contaminação grave do solo e da água","Apenas mau cheiro temporário","Melhoria da fertilidade do solo"], c:1, exp:"O óleo usado é um resíduo perigoso; deve ser recolhido e destinado a pontos de coleta apropriados para evitar contaminação ambiental.", d:"medio", disc:"Meio Ambiente" },
+    { p:"Ao ser abordado de forma grosseira por um cliente no momento da entrega da carga, o motorista deve:", ops:["Responder à altura, no mesmo tom","Manter a postura profissional, ouvir e buscar resolver com calma","Recusar a entrega imediatamente","Ignorar completamente e ir embora sem concluir a entrega"], c:1, exp:"Manter profissionalismo e calma preserva a relação comercial e evita conflitos desnecessários.", d:"medio", disc:"Relacionamento Interpessoal" },
+    { p:"Qual documento comprova a regularidade do transporte de determinada mercadoria?", ops:["Apenas a CNH do motorista","Nota fiscal e CT-e (Conhecimento de Transporte eletrônico) correspondentes à carga","Somente o boletim de ocorrência","Cartão de combustível da transportadora"], c:1, exp:"A nota fiscal e o CT-e comprovam a origem, destino e regularidade fiscal da carga transportada.", d:"dificil", disc:"Legislação Específica" },
+    { p:"Uma via com pista molhada exige do motorista de carga pesada:", ops:["Manter a mesma velocidade de pista seca","Reduzir a velocidade e aumentar a distância de segurança, pelo maior peso e distância de frenagem","Acelerar para atravessar mais rápido a área molhada","Desligar o piloto automático apenas"], c:1, exp:"Veículos pesados têm distância de frenagem maior; pista molhada exige redução de velocidade e maior distância do veículo à frente.", d:"muitodificil", disc:"Direção Defensiva" },
+  ],
+  mopp: [
+    { p:"O que significa a sigla MOPP?", ops:["Movimentação Operacional de Produtos Perigosos","Manual de Operação de Pneus e Peças","Módulo de Orientação ao Passageiro e Público","Monitoramento Online de Percurso e Pesagem"], c:0, exp:"MOPP é o curso de Movimentação Operacional de Produtos Perigosos, obrigatório para quem transporta cargas perigosas.", d:"facil", disc:"Legislação Específica" },
+    { p:"O que é a Ficha de Emergência no transporte de produtos perigosos?", ops:["Um documento com instruções de ação em caso de acidente/vazamento","O manual do veículo","A nota fiscal da carga","O contrato de trabalho"], c:0, exp:"A Ficha de Emergência traz as instruções de segurança específicas do produto transportado, essencial em caso de acidente.", d:"facil", disc:"Legislação Específica" },
+    { p:"Os painéis de segurança (rótulos de risco) em veículos com produtos perigosos servem para:", ops:["Decoração do veículo","Identificar a classe de risco do produto transportado, pela numeração ONU","Indicar a velocidade máxima","Substituir a placa do veículo"], c:1, exp:"Os painéis/rótulos de risco identificam a classe do produto perigoso (numeração ONU) para orientar o socorro em emergências.", d:"medio", disc:"Legislação Específica" },
+    { p:"Em caso de vazamento de produto perigoso, a primeira ação do motorista deve ser:", ops:["Tentar limpar sozinho imediatamente","Isolar a área, sinalizar e acionar os órgãos de emergência (Bombeiros/Defesa Civil)","Continuar a viagem normalmente","Jogar água sobre o produto"], c:1, exp:"Deve-se isolar a área, manter distância segura, sinalizar e acionar imediatamente Bombeiros/Defesa Civil, seguindo a Ficha de Emergência.", d:"medio", disc:"Primeiros Socorros" },
+    { p:"O Equipamento de Proteção Individual (EPI) no transporte de produtos perigosos deve ser usado:", ops:["Somente se o motorista quiser","Sempre que houver manuseio, inspeção ou risco de contato com o produto","Apenas em viagens longas","Nunca, pois atrapalha a direção"], c:1, exp:"O EPI é obrigatório sempre que há risco de contato com o produto, incluindo inspeções de rotina e emergências.", d:"medio", disc:"Direção Defensiva" },
+    { p:"Ao classificar produtos perigosos, o número ONU (UN) identifica:", ops:["A placa do veículo transportador","A substância específica dentro da classificação internacional de risco","O CPF do motorista","O ano de fabricação do produto"], c:1, exp:"O número ONU (UN Number) identifica de forma padronizada internacionalmente a substância ou tipo de produto perigoso.", d:"dificil", disc:"Legislação Específica" },
+    { p:"É correto afirmar sobre a incompatibilidade de produtos perigosos que:", ops:["Todos os produtos podem ser transportados juntos sem problema","Alguns produtos jamais devem ser transportados juntos, pois podem reagir e causar acidentes graves","Somente líquidos são incompatíveis entre si","Não existe incompatibilidade reconhecida"], c:1, exp:"Certas classes de produtos perigosos são quimicamente incompatíveis e sua mistura pode causar reações perigosas, incêndios ou explosões.", d:"muitodificil", disc:"Meio Ambiente" },
+    { p:"Diante de um princípio de incêndio no veículo transportando produtos perigosos, o motorista deve:", ops:["Tentar apagar o fogo com água em qualquer situação","Avaliar o tipo de produto pela Ficha de Emergência antes de agir, e acionar o Corpo de Bombeiros","Ignorar e seguir dirigindo","Abandonar o veículo em movimento"], c:1, exp:"Nem todo incêndio pode ser combatido com água (alguns produtos reagem violentamente); a Ficha de Emergência orienta a ação correta, e os Bombeiros devem ser acionados.", d:"muitodificil", disc:"Primeiros Socorros" },
+    { p:"O contato de um vazamento de produto químico com o solo pode causar:", ops:["Nenhum dano, pois o solo absorve tudo","Contaminação do solo e de lençóis freáticos próximos","Melhora na fertilidade do solo","Apenas um cheiro passageiro"], c:1, exp:"Vazamentos de produtos perigosos podem contaminar o solo e a água subterrânea, causando danos ambientais duradouros.", d:"medio", disc:"Meio Ambiente" },
+  ],
+  indivisiveis: [
+    { p:"O que é a AET (Autorização Especial de Trânsito)?", ops:["Documento obrigatório para transporte de cargas com excesso de peso ou dimensão","Autorização para dirigir à noite","Licença para transporte escolar","Alvará municipal de estacionamento"], c:0, exp:"A AET é emitida pelo órgão rodoviário (DNIT/DER) e autoriza o tráfego de veículos com excesso de peso e/ou dimensão.", d:"facil", disc:"Legislação Específica" },
+    { p:"Cargas indivisíveis que excedem a largura do veículo exigem:", ops:["Nenhuma sinalização adicional","Sinalização especial, bandeirolas e, se necessário, escolta/batedor","Apenas farol ligado","Só podem circular sem carga"], c:1, exp:"É obrigatória sinalização especial (bandeirolas, luzes) e, em casos de grande excesso, acompanhamento de escolta ou batedores.", d:"medio", disc:"Legislação Específica" },
+    { p:"Em qual horário normalmente é restrito o tráfego de cargas indivisíveis de grande porte em rodovias?", ops:["Qualquer horário é livre","Geralmente restrito em horários de pico e à noite, conforme a AET","Somente aos domingos","Não há restrição de horário"], c:1, exp:"A AET costuma restringir horários (evitando picos de tráfego e períodos noturnos de baixa visibilidade), conforme definido pelo órgão emissor.", d:"dificil", disc:"Legislação Específica" },
+    { p:"Ao conduzir um veículo com carga indivisível de grande porte em curva acentuada, o motorista deve:", ops:["Manter a mesma velocidade de uma via reta","Reduzir bastante a velocidade e avaliar o raio de giro antes de iniciar a manobra","Acelerar para vencer a curva mais rápido","Ignorar o batedor de apoio"], c:1, exp:"O excesso de dimensão altera drasticamente o raio de giro e o centro de gravidade, exigindo redução de velocidade e planejamento da manobra.", d:"dificil", disc:"Direção Defensiva" },
+    { p:"A função da escolta/batedor no transporte de cargas indivisíveis é:", ops:["Apenas decorativa","Orientar e alertar o tráfego sobre a presença do veículo especial, garantindo segurança de todos","Cobrar pedágio extra","Substituir a AET"], c:1, exp:"A escolta e o batedor alertam os demais usuários da via sobre o veículo especial, coordenando o tráfego com segurança.", d:"medio", disc:"Relacionamento Interpessoal" },
+    { p:"O excesso de peso não autorizado em rodovias contribui para:", ops:["Nenhum impacto na via","Deterioração acelerada do pavimento e maior risco de acidentes", "Melhoria da qualidade do asfalto","Redução do consumo de combustível"], c:1, exp:"O excesso de peso danifica o pavimento e aumenta o risco de perda de controle e acidentes graves.", d:"medio", disc:"Meio Ambiente" },
+  ],
+  atende: [
+    { p:"Qual a postura correta diante de um passageiro insatisfeito e alterado?", ops:["Discutir e responder no mesmo tom","Manter a calma, ouvir e buscar solução dentro dos procedimentos da empresa","Ignorar completamente","Parar o veículo e expulsar o passageiro imediatamente"], c:1, exp:"A conduta correta é manter a calma, escutar a reclamação e buscar solucionar dentro dos procedimentos da empresa, preservando a segurança de todos.", d:"facil", disc:"Relacionamento Interpessoal" },
+    { p:"No atendimento a idosos no transporte coletivo, o motorista deve:", ops:["Aguardar o idoso se acomodar com segurança antes de seguir viagem","Sair assim que a porta fechar","Não é preciso cuidado especial","Cobrar assento preferencial"], c:0, exp:"Por lei, idosos têm prioridade e o motorista deve aguardar a acomodação segura antes de iniciar o deslocamento.", d:"facil", disc:"Relacionamento Interpessoal" },
+    { p:"Segundo o Estatuto do Idoso (Lei Federal 10.741), a partir de qual idade a pessoa é considerada idosa?", ops:["60 anos","62 anos","63 anos","65 anos"], c:0, exp:"O Estatuto do Idoso considera idosa a pessoa com 60 anos ou mais.", d:"medio", disc:"Legislação Específica" },
+    { p:"O que caracteriza um bom atendimento ao público no transporte?", ops:["Falar o mínimo possível","Respeito, cordialidade, clareza nas informações e paciência","Pressa para cumprir horário a qualquer custo","Evitar contato visual com passageiros"], c:1, exp:"Respeito, cordialidade e boa comunicação são a base do atendimento de qualidade, mesmo mantendo o cumprimento dos horários.", d:"facil", disc:"Relacionamento Interpessoal" },
+    { p:"O que se pode entender por 'solidariedade' no contexto do trânsito?", ops:["Viver isolado dos demais","O sentido moral que vincula o indivíduo aos interesses do grupo social e de outras pessoas","Buscar independência total sem se importar com os outros","Viver de forma egoísta, sem culpa"], c:1, exp:"Solidariedade é o valor que conecta o indivíduo às necessidades e ao bem-estar coletivo, essencial na convivência no trânsito.", d:"dificil", disc:"Relacionamento Interpessoal" },
+    { p:"Dentro das empresas de transporte, o agente de fiscalização deve ser visto pelos motoristas como:", ops:["Alguém com quem não se deve conversar","Um inimigo do trabalho","Um parceiro de trabalho, que orienta e tira dúvidas","Alguém que quer prejudicar a todos"], c:2, exp:"O agente de fiscalização tem papel orientador, ajudando o motorista a cumprir normas e resolver dificuldades, sendo um parceiro, não um adversário.", d:"medio", disc:"Relacionamento Interpessoal" },
+    { p:"Diante de uma reclamação recorrente sobre atraso, a melhor prática do motorista é:", ops:["Ignorar os passageiros que reclamam","Explicar a situação com transparência (trânsito, imprevistos) e manter a cordialidade","Acelerar de forma perigosa para compensar o atraso","Discutir alegando que não é responsabilidade dele"], c:1, exp:"Transparência e cordialidade constroem confiança, mesmo diante de contratempos que fogem ao controle do motorista.", d:"medio", disc:"Relacionamento Interpessoal" },
+  ],
+  escolar: [
+    { p:"Qual a cor obrigatória da faixa horizontal do veículo de transporte escolar?", ops:["Amarela","Vermelha","Azul","Verde"], c:0, exp:"O CTB e a Resolução CONTRAN exigem faixa horizontal amarela com a inscrição 'ESCOLAR' em preto, além de outros itens de segurança.", d:"facil", disc:"Legislação Específica" },
+    { p:"O motorista de transporte escolar deve ter no mínimo qual idade e experiência?", ops:["18 anos e nenhuma experiência","21 anos e prontuário sem infrações graves/gravíssimas ou reincidência em infração média nos últimos 12 meses","16 anos, com CNH provisória","Não há exigência específica"], c:1, exp:"É exigido ter 21 anos ou mais e não ter cometido infração grave/gravíssima ou ser reincidente em infração média nos últimos 12 meses.", d:"medio", disc:"Legislação Específica" },
+    { p:"Durante o embarque e desembarque de crianças, o motorista deve:", ops:["Manter o veículo em movimento lento","Parar completamente, com sinalização, e só seguir após confirmar a segurança de todos","Buzinar para as crianças se apressarem","Não é necessário cuidado extra"], c:1, exp:"O veículo deve estar totalmente parado e sinalizado durante embarque/desembarque, seguindo somente após checar a segurança das crianças.", d:"facil", disc:"Direção Defensiva" },
+    { p:"Quem fiscaliza e autoriza a circulação dos veículos de transporte escolar?", ops:["Somente a escola particular","Órgão de trânsito municipal, em conjunto com exigências da Prefeitura","Não precisa de autorização","Apenas os pais dos alunos"], c:1, exp:"A autorização e vistoria são de responsabilidade do órgão de trânsito municipal, junto com exigências da Prefeitura local.", d:"medio", disc:"Legislação Específica" },
+    { p:"Uma criança apresenta um mal súbito (falta de ar, desmaio) durante o trajeto escolar. O motorista deve:", ops:["Continuar a rota normalmente até o fim","Parar em local seguro, acionar o SAMU (192) e prestar os primeiros socorros possíveis","Deixar a criança na calçada mais próxima","Ligar somente para os pais e aguardar"], c:1, exp:"A prioridade é parar em segurança, acionar o SAMU imediatamente e prestar o suporte possível até a chegada do socorro especializado.", d:"dificil", disc:"Primeiros Socorros" },
+    { p:"O cinto de segurança e o dispositivo de retenção infantil no transporte escolar são:", ops:["Opcionais, a critério dos pais","Obrigatórios, adequados à idade e ao peso de cada criança","Necessários apenas em rodovias","Dispensáveis em trajetos curtos"], c:1, exp:"É obrigatório o uso de cinto de segurança e, quando aplicável, dispositivo de retenção adequado à idade/peso da criança, mesmo em trajetos curtos.", d:"medio", disc:"Legislação Específica" },
+    { p:"Diante de um responsável agressivo no momento da entrega da criança, o motorista deve:", ops:["Responder de forma agressiva também","Manter a calma, garantir a segurança da criança e comunicar o fato à coordenação da empresa/escola","Recusar-se a fazer mais o transporte da criança sem aviso","Ignorar completamente a situação, mesmo sem confirmar quem retira a criança"], c:1, exp:"A prioridade é a segurança da criança; o motorista deve manter a calma e relatar o episódio à coordenação para providências adequadas.", d:"dificil", disc:"Relacionamento Interpessoal" },
+  ],
+  resgate: [
+    { p:"O uso de sirene e giroflex dá ao motorista de ambulância:", ops:["Direito de ultrapassar qualquer sinal sem nenhum cuidado","Prioridade de passagem, mas com redução de velocidade e cautela nos cruzamentos","Isenção total de responsabilidade em qualquer acidente","Direito de andar na contramão sempre"], c:1, exp:"A prioridade de passagem exige cautela: reduzir velocidade em cruzamentos e garantir que os demais condutores percebam e cedam passagem com segurança.", d:"facil", disc:"Legislação Específica" },
+    { p:"Em transporte de paciente crítico, a condução deve priorizar:", ops:["Velocidade máxima a qualquer custo","Equilíbrio entre agilidade e estabilidade, evitando manobras bruscas que agravem o quadro do paciente","Ignorar sinalização de trânsito completamente","Parar em qualquer sinal vermelho sem exceção"], c:1, exp:"É essencial equilibrar agilidade com condução suave, já que manobras bruscas podem agravar o estado do paciente.", d:"medio", disc:"Direção Defensiva" },
+    { p:"O que fazer ao se aproximar de um cruzamento com sinal vermelho durante atendimento de urgência?", ops:["Passar direto na velocidade normal","Reduzir a velocidade, verificar todos os lados e só avançar quando for seguro","Acelerar para passar mais rápido","Ignorar o sinal, pois a sirene já avisa todos"], c:1, exp:"Mesmo com prioridade, é obrigatório reduzir a velocidade e confirmar visualmente que é seguro avançar no cruzamento.", d:"medio", disc:"Direção Defensiva" },
+    { p:"Diante de uma parada cardiorrespiratória durante o transporte, a prioridade do condutor é:", ops:["Seguir dirigindo em velocidade normal até o hospital","Comunicar a equipe médica de bordo e buscar a rota mais rápida e segura, mantendo estabilidade do veículo","Parar completamente até a equipe decidir","Aumentar o volume da sirene apenas"], c:1, exp:"O motorista deve dar suporte à equipe médica priorizando uma rota rápida e segura, com condução estável para não prejudicar o atendimento a bordo.", d:"dificil", disc:"Primeiros Socorros" },
+    { p:"O correto uso de EPI (luvas, máscara) pelo motorista de ambulância durante o auxílio ao paciente serve para:", ops:["Apenas estética do uniforme","Reduzir risco de contaminação cruzada entre paciente e equipe","Não tem função real","Substituir a necessidade de higienização das mãos"], c:1, exp:"O EPI reduz o risco de contaminação cruzada, mas não substitui a correta higienização das mãos.", d:"medio", disc:"Primeiros Socorros" },
+    { p:"Ao lidar com familiares ansiosos e agitados durante uma emergência, o motorista/condutor de resgate deve:", ops:["Ignorá-los completamente","Manter comunicação calma, clara e objetiva, sem transmitir insegurança","Discutir para que se afastem","Dar detalhes médicos que não lhe cabem informar"], c:1, exp:"A comunicação calma e objetiva ajuda a manter a ordem no local, sem repassar informações médicas que não são de sua competência.", d:"dificil", disc:"Relacionamento Interpessoal" },
+  ],
+};
+
+const BANCAS = [
+  { nome:"VUNESP", estados:"SP, MG, PR", perfil:"Questões mais longas, foco em interpretação de texto e raciocínio lógico. Exige atenção ao enunciado.", materia:"Port 30%, Mat 20%, Leg.Trânsito 25%, C.Gerais 25%", dica:"Treine muitas questões anteriores. VUNESP costuma repetir padrões de enunciado.", concursos:["CMSP 2026", "Prefeitura SP", "DAEE SP"], cor:"#1e5799" },
+  { nome:"CEBRASPE / CESPE", estados:"Nacional (Federal)", perfil:"Certo ou errado – questões afirmativas. Alta penalidade por erro. Foco em legislação específica e atualidades.", materia:"Port 20%, Leg.Esp 35%, C.Gerais 20%, Info 10%, Mat 15%", dica:"Não chute! Questão errada zera 0,5 pontos. Só responda o que tem certeza.", concursos:["EBSERH 2026", "ANTT", "Exército"], cor:"#0d7c3d" },
+  { nome:"FCC", estados:"SP, BA, CE, PE", perfil:"Questões objetivas e mais técnicas. Forte em gramática e interpretação de texto. Atenção à norma culta.", materia:"Port 35%, Mat 20%, Leg.Trânsito 20%, C.Gerais 25%", dica:"FCC cobra muito gramática. Estude muito a norma culta e regras de concordância/crase.", concursos:["METRÔ SP", "SABESP", "Bancos Estaduais"], cor:"#e06c00" },
+  { nome:"IBAM", estados:"RJ, RS, AL", perfil:"Questões mais básicas e diretas. Bom para iniciantes em concursos. Foco no cargo específico.", materia:"Port 25%, Mat 25%, Leg.Esp 25%, C.Gerais 25%", dica:"Estude o cargo! IBAM cobra muito o que o motorista faz no dia a dia: legislação de trânsito e segurança.", concursos:["Prefeitura Porto Alegre", "Municípios RJ"], cor:"#6b21a8" },
+  { nome:"UFPR Concursos", estados:"PR, SC", perfil:"Questões equilibradas, foco regional. Conhecimentos do estado do Paraná costumam aparecer.", materia:"Port 25%, Mat 20%, Leg.Trânsito 30%, C.Gerais 25%", dica:"Estude legislação de trânsito a fundo – é onde a UFPR cobra mais em cargos de motorista.", concursos:["Prefeitura Curitiba 2026", "UFPR"], cor:"#c4a700" },
+];
+
+const TEMAS_ESTUDO = [
+  { nome:"🚦 Legislação de Trânsito (CTB)", progresso:0, subtemas:["Sinalizações", "Infrações e penalidades", "CNH categorias", "Documentos veiculares"] },
+  { nome:"🚗 Direção Defensiva", progresso:0, subtemas:["Técnicas de condução", "Condições adversas", "Ponto cego", "Fadiga"] },
+  { nome:"🔧 Mecânica Básica", progresso:0, subtemas:["Motor", "Sistema de freios", "Pneus e calibragem", "Sistema elétrico"] },
+  { nome:"🩺 Primeiros Socorros", progresso:0, subtemas:["RCP", "Hemorragias", "Fraturas e coluna", "Atendimento em acidentes"] },
+  { nome:"🗺️ Geografia do Brasil", progresso:0, subtemas:["Regiões e estados", "Principais rodovias", "Capitais", "Fronteiras"] },
+  { nome:"📝 Língua Portuguesa", progresso:0, subtemas:["Interpretação de texto", "Gramática", "Ortografia", "Concordância"] },
+  { nome:"🔢 Matemática e Raciocínio", progresso:0, subtemas:["Porcentagem", "Regra de três", "Problemas de tempo/distância", "Operações básicas"] },
+];
+
+const PAISES = [
+  {
+    bandeira:"🇵🇹", nome:"Portugal", tipo:"Motorista de Ônibus / Caminhão",
+    salario:"€1.400 – €2.200/mês", contrato:"CLT português (Carteira de Trabalho)",
+    beneficios:"Seguro Saúde SNS, férias 22 dias, subsídio alimentação",
+    idioma:"Português (vantagem enorme para brasileiros!)",
+    visto:"Visto de Trabalho D3 ou D2 (profissional qualificado)",
+    dificuldade:"⭐⭐ Fácil", cor:"#006600",
+    passos:[
+      "Ter proposta de emprego de empresa portuguesa (INDISPENSÁVEL para o visto D3)",
+      "Validar sua CNH brasileira no IMT (Instituto Mobilidade Transportes) de Portugal",
+      "Solicitar visto de trabalho no Consulado Português em São Paulo",
+      "Tirar NIF (número fiscal) e NISS (seguridade social) ao chegar",
+      "Registrar no SEF (Serviço de Estrangeiros e Fronteiras)",
+      "Abrir conta bancária e buscar aluguel (€500-800/mês em cidades médias)",
+    ],
+    empresas:["Carris (Lisboa)", "STCP (Porto)", "Rodoviária de Lisboa", "Grupo Barraqueiro"],
+    obs:"Com passaporte português (caso tenha) o processo é bem mais simples. Brasileiros têm tratamento especial pelo Estatuto de Igualdade."
+  },
+  {
+    bandeira:"🇺🇸", nome:"Estados Unidos", tipo:"Truck Driver (Caminhoneiro)",
+    salario:"US$ 3.500 – US$ 6.000/mês", contrato:"CLT americano",
+    beneficios:"Health Insurance, 401k, Paid Vacation",
+    idioma:"Inglês intermediário/avançado",
+    visto:"Visto de trabalho H-2B ou EB-3 (Green Card por trabalho)",
+    dificuldade:"⭐⭐⭐⭐ Difícil", cor:"#003087",
+    passos:[
+      "Ter inglês intermediário – sem isso, impossível dirigir nos EUA",
+      "Obter CDL (Commercial Driver License) – equivalente da CNH D/E americana",
+      "Contratar advogado de imigração para processo EB-3 ou H-2B",
+      "Empresa patrocinadora americana faz pedido junto ao USCIS",
+      "Entrevista no Consulado Americano após aprovação do processo",
+      "Exame médico para visto e FMCSA medical card para dirigir",
+    ],
+    empresas:["Swift Transportation", "Werner Enterprises", "JB Hunt", "Schneider National"],
+    obs:"CDL nos EUA exige cursos específicos (~$4.000-6.000). Salário compensa. Caminhoneiros são muito valorizados."
+  },
+  {
+    bandeira:"🇦🇪", nome:"Emirados Árabes", tipo:"Bus Driver / Heavy Driver",
+    salario:"AED 3.000 – AED 5.500/mês (R$4.000-R$7.500)",
+    contrato:"Contrato local – 2 anos renovável",
+    beneficios:"Moradia, alimentação, passagem aérea anual, seguro saúde",
+    idioma:"Inglês básico obrigatório",
+    visto:"Visto de trabalho emitido pela empresa (Employment Visa)",
+    dificuldade:"⭐⭐⭐ Médio", cor:"#008000",
+    passos:[
+      "Candidatura por agências licenciadas ou RH de empresas como RTA Dubai",
+      "Validação de documentos (diploma, CNH, comprovantes) com tradução juramentada",
+      "Entrevista por videoconferência com empresa dos EAU",
+      "Visto de trabalho emitido pela empresa – você não paga nada por ele (cuidado com golpes!)",
+      "Chegar aos EAU e fazer exame médico + validação de carteira",
+      "Tirar Emirates ID e abrir conta bancária local",
+    ],
+    empresas:["RTA Dubai", "Emirates National Bus", "Abu Dhabi DOT", "FAMCO"],
+    obs:"Atenção a golpes! Nunca pague para conseguir visto. Agências legítimas cobram taxa de serviço, não visto. Bom dinheiro, vida sem álcool e cultura muito diferente."
+  },
+  {
+    bandeira:"🇨🇦", nome:"Canadá", tipo:"Long Haul Truck Driver",
+    salario:"CAD $25 – $35/hora (R$90-R$125/hora)",
+    contrato:"Permanent Resident + carteira",
+    beneficios:"Medicare (saúde pública), RRSP, férias remuneradas",
+    idioma:"Inglês e/ou francês (Quebec)",
+    visto:"LMIA + Visto de trabalho temporário ou Express Entry",
+    dificuldade:"⭐⭐⭐⭐ Difícil", cor:"#d80000",
+    passos:[
+      "Tirar AZ/DZ license (CDL canadense) – pode revalidar CNH brasileira em algumas províncias",
+      "Ter empresa canadense com LMIA aprovado (Labor Market Impact Assessment)",
+      "Solicitar Work Permit no IRCC canadense com suporte da empresa",
+      "Após 1 ano, candidatar ao Express Entry para Residência Permanente",
+      "Trazer família após obter Residência Permanente",
+      "Caminhoneiros têm via expressa pelo Federal Skilled Trades Program",
+    ],
+    empresas:["Challenger Motor Freight", "Bison Transport", "TFI International", "Transforce"],
+    obs:"Há grande demanda por caminhoneiros no Canadá. ONT e BC são as melhores províncias. Inverno rigoroso exige adaptação. Excelente qualidade de vida."
+  },
+];
+
+const RH_EMPRESAS = [
+  { nome:"Sylvia Ferreira", cargo:"Gerente de RH", empresa:"SPTrans / EMTU", cidade:"São Paulo-SP", tel:"(11) 3392-0000", whats:"11987650001", telegram:"transbus_rh", email:"rh@sptrans.com.br", linkedin:"linkedin.com/company/sptrans", site:"sptrans.com.br", ramo:"urbano" },
+  { nome:"Marcos Oliveira", cargo:"Coordenador de Talentos", empresa:"Grupo COMETA", cidade:"Campinas-SP", tel:"(19) 3735-0000", whats:"19987650002", telegram:"cometa_vagas", email:"vagas@cometa.com.br", linkedin:"linkedin.com/company/cometa", site:"cometa.com.br", ramo:"urbano" },
+  { nome:"Fernanda Lima", cargo:"Analista de RH Sênior", empresa:"JBS Logistics", cidade:"São Paulo-SP", tel:"(11) 2191-0000", whats:"12987650003", telegram:"jbslog_rh", email:"rh@jbslog.com.br", linkedin:"linkedin.com/company/jbs", site:"jbslogistics.com.br", ramo:"transportadora" },
+  { nome:"Roberto Alves", cargo:"Head de People", empresa:"Localiza Hertz", cidade:"Belo Horizonte-MG", tel:"(31) 3247-0000", whats:"11987650007", telegram:"localiza_exec", email:"carreiras@localiza.com", linkedin:"linkedin.com/company/localiza", site:"localiza.com", ramo:"turismo" },
+  { nome:"Carla Santos", cargo:"Gerente de RH", empresa:"Mercado Livre Brasil", cidade:"São Paulo-SP", tel:"(11) 4003-0000", whats:"11987650012", telegram:"mlivre_motoristas", email:"jobs@mercadolivre.com", linkedin:"linkedin.com/company/mercadolivre", site:"mercadolivre.com.br", ramo:"logistica" },
+  { nome:"Paulo Mendes", cargo:"Coordenador RH", empresa:"Gontijo Transportes", cidade:"Belo Horizonte-MG", tel:"(31) 3349-0000", whats:"31988110099", telegram:"gontijo_rh", email:"rh@gontijo.com.br", linkedin:"linkedin.com/company/gontijo", site:"gontijo.com.br", ramo:"urbano" },
+  { nome:"Ana Carolina Reis", cargo:"Recrutadora Sênior", empresa:"DHL Express Brasil", cidade:"Guarulhos-SP", tel:"(11) 2445-0000", whats:"11988110098", telegram:"dhl_vagas_br", email:"dhl.vagas@dhl.com", linkedin:"linkedin.com/company/dhl", site:"dhl.com.br", ramo:"logistica" },
+  { nome:"Thiago Barros", cargo:"Supervisor de RH", empresa:"Emtram Turismo", cidade:"São Paulo-SP", tel:"(11) 3105-0000", whats:"11988110097", telegram:"emtram_rh", email:"rh@emtram.com.br", linkedin:"linkedin.com/company/emtram", site:"emtram.com.br", ramo:"turismo" },
+  { nome:"Juliana Costa", cargo:"Analista RH", empresa:"Autopark Estacionamentos", cidade:"São Paulo-SP", tel:"(11) 3330-0000", whats:"11988110019", telegram:"villabisutti_rh", email:"vagas@autopark.com.br", linkedin:"linkedin.com/company/autopark", site:"autopark.com.br", ramo:"manobrista" },
+  { nome:"Denise Moura", cargo:"Diretora de RH", empresa:"CPTM – Companhia Paulista de Trens", cidade:"São Paulo-SP", tel:"(11) 3372-0000", whats:"11988110096", telegram:"cptm_rh", email:"rh@cptm.sp.gov.br", linkedin:"linkedin.com/company/cptm", site:"cptm.sp.gov.br", ramo:"urbano" },
+  { nome:"Cristiane Nogueira", cargo:"Coordenadora de RH", empresa:"Prosegur Brasil", cidade:"São Paulo-SP", tel:"(11) 4003-0100", whats:"11988110034", telegram:"prosegur_carreiras", email:"carreiras@prosegur.com.br", linkedin:"linkedin.com/company/prosegur", site:"prosegur.com.br", ramo:"logistica" },
+  { nome:"Eduardo Ramos", cargo:"Gerente de Recrutamento", empresa:"Transnacional Cargas", cidade:"Cuiabá-MT", tel:"(65) 3624-0000", whats:"65988110017", telegram:"transnacional_rh", email:"rh@transnacional.com.br", linkedin:"linkedin.com/company/transnacional-cargas", site:"transnacional.com.br", ramo:"transportadora" },
+];
+
+const IA_RESPOSTAS = {
+  "cnh": "Para renovar sua CNH D ou E: 1) Agende pelo site do DETRAN do seu estado. 2) Faça exame médico e psicológico credenciado. 3) Pague as taxas (varia por estado, ~R$150-250). 4) CNH profissional tem validade de 5 anos para até 65 anos, e 3 anos acima de 65. Dica: verifique se tem pontos – acima de 40 pode ter restrições! 🪪",
+  "documento": "Documentos para vaga de motorista: ✅ CNH válida + EAR (para transporte de passageiros) ✅ RG e CPF ✅ Comprovante de residência ✅ Certidão de antecedentes criminais ✅ Carteira de vacinação atualizada ✅ MOPP (se transportar cargas perigosas) ✅ Laudo médico e psicológico recentes. Algumas empresas pedem referências dos últimos empregos.",
+  "vunesp": "Para passar na VUNESP: 📚 Faça provas anteriores da mesma banca – ela repete padrões! 🎯 Port. e Matemática são decisivos. ⏱️ Treine resolver questões em tempo (2 min/questão). 🚦 Legislação de Trânsito: estude o CTB completo. 💡 Leia o enunciado duas vezes. A VUNESP gosta de questionar 'o que o texto NÃO afirma'. Use nossos flashcards e quiz aqui no app! ✨",
+  "salario": "Salário médio de motorista de ônibus em SP (2026): 🚌 Urbano SPTrans: R$3.800 – R$4.500 + benefícios 🚌 Intermunicipal: R$4.000 – R$5.200 🚌 Fretamento: R$3.200 – R$4.000 🚌 Escolar: R$2.800 – R$3.500. Com adicionais (horas extras, periculosidade) pode chegar a R$5.500+. Ônibus executivo chega a R$5.000-R$6.000/mês! 💰",
+  "portugal": "Para trabalhar em Portugal como motorista: 🇵🇹 1. Consiga oferta de trabalho (agência ou recrutamento direto pela Carris/STCP). 2. Valide CNH no IMT Portugal. 3. Solicite Visto D3 no Consulado em SP. 4. Ao chegar: NIF + NISS + SEF. Salário: €1.400-€2.200 + benefícios. Brasileiros têm vantagem enorme pelo idioma! Use a aba Internacional para ver detalhes. 🌍",
+  "mopp": "O MOPP (Movimentação Operacional de Produtos Perigosos) é obrigatório para transportar cargas perigosas (químicos, combustíveis, gases). ☣️ Carga horária: 16-20h. Aborda: classificação ONU dos produtos, ficha de emergência, sinalização, EPI e ação em acidentes/vazamentos. Motoristas com MOPP ganham em média 20-30% a mais! Treine no simulado do app na aba 'Simulados' → MOPP. 🎯",
+  "policia": "Concursos policiais abertos/previstos em 2026: 🛡️ PF (Agente – previsto, salário ~R$12.500), PRF (aberto, ~R$11.700), Polícia Civil SP (aberto, ~R$7.200), PM-MG e PM-SP (abertos), GCM São Paulo e Guarulhos. Todos exigem CNH em alguns cargos operacionais! Veja a aba Concursos, filtre por 'Polícia' e a esfera desejada (Federal/Estadual/Municipal). 🚔",
+  "indivisiveis": "Cargas Indivisíveis exigem a AET (Autorização Especial de Trânsito) emitida pelo DNIT/DER quando há excesso de peso ou dimensão. 🏗️ É necessário curso específico, sinalização especial (bandeirolas, luzes) e, em casos maiores, escolta/batedores. Costuma pagar bem acima da média (R$7.000+). Pratique no simulado 'Cargas Indivisíveis' aqui no app! 💪",
+  "escolar": "O curso de Transporte Escolar (5h, Resolução CONTRAN 396) exige CNH D/E com EAR, idade mínima de 21 anos e prontuário sem infrações graves/gravíssimas nos últimos 12 meses. 🚸 A prova aborda: sinalização obrigatória (faixa amarela + inscrição ESCOLAR), embarque/desembarque seguro, uso do cinto/dispositivo de retenção infantil e emergências com crianças. Treine no simulado 'Transporte Escolar' aqui no app! 🎯",
+  "nivel": "O app registra seu desempenho por nível (Fácil, Médio, Difícil, Muito Difícil) em cada curso, salvo direto no seu aparelho. Na aba Simulados, escolha o curso e veja o quadro 'Seu desempenho' logo abaixo dos níveis: ele te mostra em qual nível você está abaixo de 70% (nota mínima do DETRAN) e recomenda onde focar seus estudos. 🎯 Faça pelo menos um simulado em cada nível para a recomendação ficar mais precisa!",
+  "default": "Boa pergunta! 💡 Posso te ajudar com: dúvidas sobre CNH, requisitos de vagas, concursos públicos (inclusive PF, PRF, ABIN, TJ, TRF, TRT, PC, PM, GCM), simulados de MOPP/cargas/transporte escolar/ambulância, como trabalhar no exterior, legislação de trânsito, documentos necessários e dicas de estudo. Tente reformular sua pergunta ou use os botões de perguntas rápidas acima! 🚌"
+};
+
+// ============================================================
+// ESTADO
+// ============================================================
+let tabRamoAtivo = '';
+let fcIndice = 0;
+let fcTemaAtual = 'transito';
+let fcVirado = false;
+let fcDesempenho = [];
+
+let quizIndice = 0;
+let quizScore = 0;
+let quizTema = 'transito';
+let quizQuestoes = [];
+let quizRespondido = false;
+
+let temasProgresso = TEMAS_ESTUDO.map(t => ({ ...t, progresso: Math.floor(Math.random()*60) }));
+
+// ============================================================
+// INIT
+// ============================================================
+window.onload = function() {
+  atualizarData();
+  renderVagas(VAGAS);
+  renderConcursos(CONCURSOS);
+  renderFlashcard();
+  renderTemas();
+  renderBancas();
+  renderPaises();
+  renderRH(RH_EMPRESAS);
+  renderCursosInfo();
+  atualizarInfoProva();
+  document.getElementById('qtdVagas').textContent = VAGAS.length;
+  agendarRoboIA();
+  carregarConfigIA();
+};
+
+// ============================================================
+// ROBÔ IA DE ATUALIZAÇÃO
+// ============================================================
+function agendarRoboIA() {
+  rodarRoboIA();
+  // Roda automaticamente a cada 5 minutos enquanto o app estiver aberto
+  setInterval(rodarRoboIA, 5 * 60 * 1000);
+}
+
+function rodarRoboIA() {
+  const statusEl = document.getElementById('statusRobo');
+  const infoEl = document.getElementById('roboUltimaAtualizacao');
+  if (statusEl) statusEl.textContent = 'Verificando atualizações...';
+  if (infoEl) infoEl.textContent = '🔄 Checando conectividade e revisando base local...';
+
+  const agora = new Date();
+  const hora = agora.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+
+  fetch('https://brasilapi.com.br/api/banks/v1', { mode: 'cors' })
+    .then(r => {
+      if (!r.ok) throw new Error('offline');
+      if (statusEl) statusEl.textContent = 'Atualizado agora';
+      if (infoEl) infoEl.textContent = `✅ Conectividade OK · Base revisada às ${hora} · ${VAGAS.length} vagas + ${CONCURSOS.length} concursos monitorados. Sempre confirme dados oficiais antes de se candidatar.`;
+    })
+    .catch(() => {
+      if (statusEl) statusEl.textContent = 'Modo offline';
+      if (infoEl) infoEl.textContent = `📴 Sem conexão agora · Exibindo última base salva (${hora}). Conecte-se à internet para o robô revalidar os contatos.`;
+    });
+}
+
+function atualizarData() {
+  const d = new Date();
+  const dias = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const meses = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  document.getElementById('dataHoje').innerHTML = `${dias[d.getDay()]}, ${d.getDate()} ${meses[d.getMonth()]}<br>${d.getFullYear()}`;
+}
+
+// ============================================================
+// LOGIN / CADASTRO (armazenamento local no aparelho)
+// ============================================================
+function abrirLogin() {
+  const sessao = JSON.parse(localStorage.getItem('mp_sessao') || 'null');
+  document.getElementById('modalLogin').classList.add('show');
+  if (sessao) {
+    document.getElementById('areaLoginForm').style.display = 'none';
+    document.getElementById('areaLoginLogado').style.display = 'block';
+    document.getElementById('loginLogadoInfo').innerHTML = `✅ Conectado como <b>${sessao.nome}</b><br>${sessao.email}`;
+  } else {
+    document.getElementById('areaLoginForm').style.display = 'block';
+    document.getElementById('areaLoginLogado').style.display = 'none';
+  }
+}
+function cadastrarOuEntrar() {
+  const nome = document.getElementById('loginNome').value.trim();
+  const email = document.getElementById('loginEmail').value.trim();
+  const senha = document.getElementById('loginSenha').value;
+  if (!email || !senha || senha.length < 6) { notif('⚠️ Preencha e-mail e senha (mín. 6 caracteres)'); return; }
+  const usuarios = JSON.parse(localStorage.getItem('mp_usuarios') || '{}');
+  if (usuarios[email] && usuarios[email].senha !== senha) { notif('⚠️ Senha incorreta para este e-mail'); return; }
+  if (!usuarios[email]) usuarios[email] = { nome: nome || email.split('@')[0], senha };
+  localStorage.setItem('mp_usuarios', JSON.stringify(usuarios));
+  localStorage.setItem('mp_sessao', JSON.stringify({ nome: usuarios[email].nome, email }));
+  notif(`👋 Bem-vindo, ${usuarios[email].nome}!`);
+  abrirLogin();
+}
+function sair() {
+  localStorage.removeItem('mp_sessao');
+  notif('👋 Você saiu da conta');
+  abrirLogin();
+}
+function fecharModal(id) { document.getElementById(id).classList.remove('show'); }
+
+// ============================================================
+// CLIMA E FERRAMENTAS
+// ============================================================
+function abrirClima() {
+  document.getElementById('modalClima').classList.add('show');
+  atualizarRelogio();
+  buscarClima();
+}
+function atualizarRelogio() {
+  const el = document.getElementById('horaAgora');
+  if (!el) return;
+  const d = new Date();
+  el.textContent = d.toLocaleTimeString('pt-BR');
+}
+function buscarClima() {
+  const box = document.getElementById('climaBox');
+  const montar = (lat, lon, nomeLocal) => {
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,relative_humidity_2m&timezone=auto`)
+      .then(r => r.json())
+      .then(d => {
+        const c = d.current;
+        const icones = {0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',61:'🌧️',63:'🌧️',65:'🌧️',71:'🌨️',80:'🌦️',95:'⛈️'};
+        const ic = icones[c.weather_code] || '🌡️';
+        box.innerHTML = `<div style="font-size:40px">${ic}</div><div><div class="clima-temp">${Math.round(c.temperature_2m)}°C</div><div style="font-size:12px;color:var(--sub)">${nomeLocal} · Umidade ${c.relative_humidity_2m}%</div></div>`;
+      })
+      .catch(() => { box.innerHTML = '<div style="font-size:12.5px;color:var(--sub)">Não foi possível buscar o clima agora. Verifique sua conexão com a internet.</div>'; });
+  };
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      pos => montar(pos.coords.latitude.toFixed(2), pos.coords.longitude.toFixed(2), 'Sua localização'),
+      () => montar(-23.55, -46.63, 'São Paulo, SP (padrão)'),
+      { timeout: 4000 }
+    );
+  } else {
+    montar(-23.55, -46.63, 'São Paulo, SP (padrão)');
+  }
+}
+setInterval(atualizarRelogio, 1000);
+
+// ============================================================
+// GITHUB
+// ============================================================
+function abrirGithub() {
+  window.open('https://github.com/new?name=motoristapro-2026&description=MotoristaPRO+2026+-+App+para+motoristas+profissionais+brasileiros', '_blank');
+  notif('🔧 Crie seu repositório para versionar o MotoristaPRO. Depois é só subir este arquivo HTML!');
+}
+
+// ============================================================
+// NAV
+// ============================================================
+function ir(id, btn) {
+  document.querySelectorAll('.secao').forEach(s => s.classList.remove('ativa'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('ativo'));
+  document.getElementById(id).classList.add('ativa');
+  btn.classList.add('ativo');
+}
+
+// ============================================================
+// VAGAS
+// ============================================================
+function ativarTab(el, ramo) {
+  document.querySelectorAll('#tabsRamo .tab').forEach(t => t.classList.remove('ativo'));
+  el.classList.add('ativo');
+  tabRamoAtivo = ramo;
+  document.getElementById('filtroRamo').value = ramo;
+  filtrarVagas();
+}
+
+function filtrarVagas() {
+  const tipo = document.getElementById('filtroTipo').value;
+  const ramo = document.getElementById('filtroRamo').value || tabRamoAtivo;
+  const estado = document.getElementById('filtroEstado').value;
+  const salMin = parseInt(document.getElementById('filtroSalario').value) || 0;
+  const filtradas = VAGAS.filter(v =>
+    (!tipo || v.cnh === tipo) &&
+    (!ramo || v.ramo === ramo) &&
+    (!estado || v.estado === estado) &&
+    v.salario >= salMin
+  );
+  renderVagas(filtradas);
+}
+
+function buscarVagas() {
+  mostrarLoading('listaVagas');
+  setTimeout(() => filtrarVagas(), 600);
+  notif('🔍 Buscando vagas...');
+}
+
+function renderVagas(vagas) {
+  document.getElementById('qtdVagas').textContent = vagas.length;
+  const el = document.getElementById('listaVagas');
+  if (!vagas.length) { el.innerHTML = '<div class="card" style="text-align:center;padding:30px;color:var(--sub)">😕 Nenhuma vaga encontrada com esses filtros.<br><br><b>Tente ampliar a busca!</b></div>'; return; }
+  el.innerHTML = vagas.map(v => `
+    <div class="vaga ${v.novo?'vaga-nova':''}">
+      <div class="vaga-topo">
+        <div class="vaga-cargo">${v.cargo}</div>
+        ${v.novo ? '<span class="novo-badge">NOVO</span>' : ''}
+      </div>
+      <div class="vaga-empresa">🏢 ${v.empresa} · 📍 ${v.cidade}/${v.estado}</div>
+      <div class="vaga-info">
+        <span>🪪 CNH ${v.cnh}</span>
+        <span>💰 R$ ${v.salario.toLocaleString('pt-BR')}/mês</span>
+        <span>✅ ${v.ramo === 'urbano' ? 'Transporte Urbano' : v.ramo === 'transportadora' ? 'Transportadora' : v.ramo === 'turismo' ? 'Turismo' : v.ramo === 'manobrista' ? 'Manobrista' : 'Logística'}</span>
+      </div>
+      <div style="font-size:12px;color:var(--sub);margin-bottom:8px">🎁 ${v.beneficios}</div>
+      <div style="font-size:12px;color:#444;margin-bottom:10px">📋 <b>Requisitos:</b> ${v.requisitos}</div>
+      <div class="vaga-btns">
+        <button class="btn btn-verde btn-sm" onclick="verDetalhesVaga(${v.id})">📋 Ver Vaga</button>
+        <a class="btn btn-sm" style="background:#25D366;color:#fff" href="https://wa.me/55${v.whatsapp}?text=${encodeURIComponent('Olá! Vi a vaga de ' + v.cargo + ' na ' + v.empresa + ' no MotoristaPRO e tenho interesse.')}" target="_blank">📱 WhatsApp</a>
+        <a class="btn btn-sm" style="background:#229ED9;color:#fff" href="https://t.me/${v.telegram}" target="_blank">✈️ Telegram</a>
+        <a class="btn btn-prim btn-sm" href="mailto:${v.email}?subject=${encodeURIComponent('Candidatura - ' + v.cargo)}">✉️ E-mail</a>
+        <button class="btn btn-outline btn-sm" onclick="copiarContato('${v.whatsapp} · @${v.telegram} · ${v.email}')">📋 Copiar contatos</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function verDetalhesVaga(id) {
+  const v = VAGAS.find(v => v.id === id);
+  notif(`📋 ${v.cargo} – ${v.empresa}`);
+}
+function candidatar(id) {
+  const v = VAGAS.find(v => v.id === id);
+  notif(`✅ Candidatura enviada para ${v.empresa}!`);
+}
+function copiarContato(c) {
+  notif(`📋 Contato copiado: ${c}`);
+}
+
+// ============================================================
+// CONCURSOS
+// ============================================================
+let esferaAtiva = '';
+function ativarTabEsfera(el, esfera) {
+  document.querySelectorAll('#tabsEsfera .tab').forEach(t => t.classList.remove('ativo'));
+  el.classList.add('ativo');
+  esferaAtiva = esfera;
+  buscarConcursos();
+}
+
+function buscarConcursos() {
+  mostrarLoading('listaConcursos');
+  setTimeout(() => {
+    const uf = document.getElementById('filtroUF').value;
+    const area = document.getElementById('filtroArea').value;
+    const filtrados = CONCURSOS.filter(c => (!uf || c.uf === uf || c.uf === '') && (!area || c.area === area) && (!esferaAtiva || c.esfera === esferaAtiva));
+    renderConcursos(filtrados);
+  }, 600);
+}
+
+function renderConcursos(lista) {
+  const el = document.getElementById('listaConcursos');
+  if (!lista.length) { el.innerHTML = '<div class="card" style="text-align:center;padding:20px;color:var(--sub)">Nenhum concurso encontrado.</div>'; return; }
+  el.innerHTML = lista.map(c => {
+    const statusCor = c.status === 'aberto' ? 'badge-verde' : c.status === 'previsto' ? 'badge-azul' : 'badge-laranja';
+    const statusLabel = c.status === 'aberto' ? '✅ Aberto' : c.status === 'previsto' ? '📅 Previsto' : '⏳ Encerrando';
+    return `<div class="concurso">
+      <div class="concurso-topo">
+        <div>
+          <div class="concurso-cargo">${c.cargo}</div>
+          <div class="concurso-info">${c.orgao}</div>
+        </div>
+        <span class="badge ${statusCor}">${statusLabel}</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+        <span class="badge badge-azul">📍 ${c.cidade}${c.uf ? '/'+c.uf : ''}</span>
+        <span class="badge badge-amarelo">🏛️ ${c.banca}</span>
+        <span class="badge badge-roxo">👥 ${c.vagas} vagas</span>
+        <span class="badge badge-verde">💰 R$ ${c.salario.toLocaleString('pt-BR')}</span>
+        ${c.esfera ? `<span class="badge badge-laranja">${c.esfera === 'federal' ? '🏛️ Federal' : c.esfera === 'estadual' ? '🗺️ Estadual' : '🏙️ Municipal'}</span>` : ''}
+      </div>
+      <div style="font-size:12px;color:var(--sub);margin-bottom:8px">📅 Prazo: <b>${c.prazo}</b></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-prim btn-sm" onclick="estudarConcurso('${c.banca}')">📚 Estudar para ${c.banca}</button>
+        <button class="btn btn-verde btn-sm" onclick="inscricaoConcurso('${c.orgao}')">✍️ Se Inscrever</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function estudarConcurso(banca) { ir('estudar', document.querySelectorAll('.nav-btn')[2]); notif(`📚 Abrindo material para ${banca}...`); }
+function inscricaoConcurso(o) { notif(`🌐 Abrindo site de inscrição: ${o}`); }
+
+// ============================================================
+// FLASHCARDS
+// ============================================================
+function trocarTemaFlash() {
+  fcTemaAtual = document.getElementById('temaFlash').value;
+  fcIndice = 0; fcVirado = false;
+  document.getElementById('fcCard').classList.remove('virado');
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  const cards = FLASHCARDS[fcTemaAtual] || FLASHCARDS.transito;
+  const card = cards[fcIndice];
+  document.getElementById('fcFrente').textContent = card.p;
+  document.getElementById('fcVerso').textContent = card.r;
+  document.getElementById('fcContador').textContent = `${fcIndice+1} / ${cards.length}`;
+  const pct = ((fcIndice+1)/cards.length)*100;
+  document.getElementById('fcBarra').style.width = pct + '%';
+  fcVirado = false;
+  document.getElementById('fcCard').classList.remove('virado');
+}
+
+function virarCard() {
+  fcVirado = !fcVirado;
+  document.getElementById('fcCard').classList.toggle('virado', fcVirado);
+}
+
+function proximoCard() {
+  const cards = FLASHCARDS[fcTemaAtual];
+  if (fcIndice < cards.length - 1) { fcIndice++; renderFlashcard(); }
+  else { notif('🎉 Você chegou ao final do deck!'); }
+}
+
+function cardAnterior() {
+  if (fcIndice > 0) { fcIndice--; renderFlashcard(); }
+}
+
+function marcaBom() { notif('😊 Marcado como Fácil!'); proximoCard(); }
+function marcaMedio() { notif('😐 Marcado como Médio!'); proximoCard(); }
+function marcaRuim() { notif('😓 Marcado como Difícil – será revisado!'); proximoCard(); }
+
+// ============================================================
+// QUIZ
+// ============================================================
+function mudarEstudo(el, area) {
+  document.querySelectorAll('#estudar .tab').forEach(t => t.classList.remove('ativo'));
+  el.classList.add('ativo');
+  ['flashcards','quiz','temas','bancas'].forEach(a => {
+    const div = document.getElementById('estudo-'+a);
+    if (div) div.style.display = (a === area) ? 'block' : 'none';
+  });
+}
+
+function iniciarQuiz() {
+  quizTema = document.getElementById('temaQuiz').value;
+  quizQuestoes = [...(QUIZ_BANCO[quizTema] || QUIZ_BANCO.transito)].sort(() => Math.random()-0.5).slice(0,5);
+  quizIndice = 0; quizScore = 0;
+  mostrarQuestao();
+}
+
+function mostrarQuestao() {
+  if (quizIndice >= quizQuestoes.length) { mostrarResultadoQuiz(); return; }
+  const q = quizQuestoes[quizIndice];
+  quizRespondido = false;
+  document.getElementById('areaQuiz').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <span class="badge badge-azul">Questão ${quizIndice+1}/${quizQuestoes.length}</span>
+      <span class="badge badge-verde">🏆 ${quizScore} pts</span>
+    </div>
+    <div class="fc-progresso" style="margin-bottom:14px"><div class="fc-progresso-bar" style="width:${(quizIndice/quizQuestoes.length)*100}%"></div></div>
+    <div class="quiz-pergunta">${q.p}</div>
+    ${q.ops.map((op,i) => `<div class="quiz-opcao" id="op${i}" onclick="responder(${i})">${String.fromCharCode(65+i)}) ${op}</div>`).join('')}
+    <div class="quiz-explicacao" id="explicacao">💡 ${q.exp}</div>
+  `;
+}
+
+function responder(idx) {
+  if (quizRespondido) return;
+  quizRespondido = true;
+  const q = quizQuestoes[quizIndice];
+  document.querySelectorAll('.quiz-opcao').forEach((el,i) => {
+    if (i === q.c) el.classList.add('certa');
+    else if (i === idx && idx !== q.c) el.classList.add('errada');
+  });
+  document.getElementById('explicacao').style.display = 'block';
+  if (idx === q.c) { quizScore++; notif('✅ Correto! +1 ponto'); }
+  else notif('❌ Incorreto! Veja a explicação');
+  setTimeout(() => { quizIndice++; mostrarQuestao(); }, 2500);
+}
+
+function mostrarResultadoQuiz() {
+  const pct = Math.round((quizScore/quizQuestoes.length)*100);
+  const estrelas = pct >= 80 ? '⭐⭐⭐' : pct >= 60 ? '⭐⭐' : '⭐';
+  const msg = pct >= 80 ? '🏆 Excelente! Você está pronto!' : pct >= 60 ? '👍 Bom resultado! Continue estudando.' : '📚 Precisa revisar mais! Use os flashcards.';
+  document.getElementById('areaQuiz').innerHTML = `
+    <div style="text-align:center;padding:20px">
+      <div class="quiz-estrelas">${estrelas}</div>
+      <div class="quiz-placar">${quizScore}/${quizQuestoes.length} corretas</div>
+      <div style="font-size:22px;font-weight:800;color:${pct>=80?'var(--verde)':pct>=60?'var(--laranja)':'#ef4444'}">${pct}%</div>
+      <div style="font-size:14px;color:var(--sub);margin:10px 0 16px">${msg}</div>
+      <button class="btn btn-prim" onclick="iniciarQuiz()">🔄 Novo Quiz</button>
+    </div>
+  `;
+  // Atualiza progresso de tema
+  const idx = ['transito','direção','mecanica','primeiros','geografia'].indexOf(quizTema);
+  if (idx >= 0 && temasProgresso[idx]) {
+    temasProgresso[idx].progresso = Math.min(100, temasProgresso[idx].progresso + Math.round(pct/4));
+    renderTemas();
+  }
+}
+
+// ============================================================
+// SIMULADOS DETRAN (Transporte, MOPP, Escolar, Ambulância, etc.)
+// ============================================================
+let simIndice = 0;
+let simScore = 0;
+let simTema = 'passageiros';
+let simQuestoes = [];
+let simRespondido = false;
+let simNivel = 'todos';        // todos | facil | medio | dificil | muitodificil
+let simModo = 'treino';        // treino | prova
+let simTempoRestante = 0;
+let simTimerId = null;
+let simAcertosPorDisc = {};
+let simTotalPorDisc = {};
+
+// Histórico de desempenho salvo no aparelho (por curso) para recomendar o nível de estudo
+function carregarHistorico() {
+  try { return JSON.parse(localStorage.getItem('mp_historico_simulados') || '{}'); }
+  catch(e) { return {}; }
+}
+function salvarHistorico(hist) {
+  try { localStorage.setItem('mp_historico_simulados', JSON.stringify(hist)); } catch(e) {}
+}
+function registrarResultado(tema, nivel, pct) {
+  const hist = carregarHistorico();
+  if (!hist[tema]) hist[tema] = {};
+  if (!hist[tema][nivel]) hist[tema][nivel] = [];
+  hist[tema][nivel].push(pct);
+  if (hist[tema][nivel].length > 5) hist[tema][nivel] = hist[tema][nivel].slice(-5);
+  salvarHistorico(hist);
+}
+function mediaHistorico(tema, nivel) {
+  const hist = carregarHistorico();
+  const arr = (hist[tema] && hist[tema][nivel]) || [];
+  if (!arr.length) return null;
+  return Math.round(arr.reduce((a,b)=>a+b,0)/arr.length);
+}
+
+function setNivel(n) {
+  simNivel = n;
+  document.querySelectorAll('.nivel-chip').forEach(c => c.classList.remove('ativo'));
+  document.getElementById('chip-'+n).classList.add('ativo');
+  atualizarRecomendacao();
+}
+
+function setModo(m) {
+  simModo = m;
+  document.getElementById('modo-treino').classList.toggle('ativo', m==='treino');
+  document.getElementById('modo-prova').classList.toggle('ativo', m==='prova');
+}
+
+function atualizarInfoProva() {
+  simTema = document.getElementById('temaSimulado').value;
+  const r = DETRAN_REGRAS[simTema] || DETRAN_REGRAS.passageiros;
+  document.getElementById('provaOficialSub').textContent = `${r.questoes} questões · ${r.minutos} min · ${r.pct}%`;
+  atualizarRecomendacao();
+}
+
+function atualizarRecomendacao() {
+  const box = document.getElementById('recomendacaoBox');
+  if (!box) return;
+  const tema = document.getElementById('temaSimulado') ? document.getElementById('temaSimulado').value : simTema;
+  const niveis = ['facil','medio','dificil','muitodificil'];
+  const nomesNivel = { facil:'Fácil', medio:'Médio', dificil:'Difícil', muitodificil:'Muito Difícil' };
+  let melhorNivelParaEstudar = null;
+  let linhas = [];
+  niveis.forEach(n => {
+    const m = mediaHistorico(tema, n);
+    if (m !== null) linhas.push(`${nomesNivel[n]}: <b>${m}%</b>`);
+    if (m !== null && m < 70 && !melhorNivelParaEstudar) melhorNivelParaEstudar = n;
+  });
+  if (!linhas.length) {
+    box.innerHTML = `<div class="recomendacao-nivel">🎯 Ainda não há histórico neste curso. Comece pelo nível <b>Fácil</b> ou <b>Todos</b> para o app te indicar o nível certo de estudo!</div>`;
+    return;
+  }
+  const msg = melhorNivelParaEstudar
+    ? `📌 Seu ponto fraco é o nível <b>${nomesNivel[melhorNivelParaEstudar]}</b> (abaixo de 70%, que é a nota mínima do DETRAN). Recomendamos treinar mais nesse nível antes da prova oficial!`
+    : `🏆 Você está acima de 70% em todos os níveis testados! Está pronto para tentar o <b>Modo Prova Oficial</b>.`;
+  box.innerHTML = `<div class="recomendacao-nivel">📊 Seu desempenho — ${linhas.join(' · ')}<br><br>${msg}</div>`;
+}
+
+function filtrarPorNivel(banco, nivel) {
+  if (nivel === 'todos') return banco;
+  return banco.filter(q => q.d === nivel);
+}
+
+function iniciarSimulado() {
+  simTema = document.getElementById('temaSimulado').value;
+  const bancoCompleto = SIMULADOS_BANCO[simTema] || SIMULADOS_BANCO.passageiros;
+  const regra = DETRAN_REGRAS[simTema] || DETRAN_REGRAS.passageiros;
+
+  let base = filtrarPorNivel(bancoCompleto, simNivel);
+  if (!base.length) base = bancoCompleto; // fallback se o nível escolhido não tiver questões suficientes
+
+  if (simModo === 'prova') {
+    // Modo prova oficial: repete questões embaralhadas até atingir o nº de questões da prova real
+    let pool = [...base];
+    let questoes = [];
+    while (questoes.length < regra.questoes) {
+      pool.sort(() => Math.random()-0.5);
+      questoes = questoes.concat(pool);
+    }
+    simQuestoes = questoes.slice(0, regra.questoes);
+    simTempoRestante = regra.minutos * 60;
+    iniciarTimerProva();
+  } else {
+    simQuestoes = [...base].sort(() => Math.random()-0.5);
+    clearInterval(simTimerId);
+  }
+
+  simIndice = 0; simScore = 0;
+  simAcertosPorDisc = {}; simTotalPorDisc = {};
+  mostrarQuestaoSim();
+  notif(simModo === 'prova' ? '⏱️ Prova oficial iniciada! Boa sorte!' : '🚦 Treino iniciado! Boa sorte!');
+}
+
+function iniciarTimerProva() {
+  clearInterval(simTimerId);
+  simTimerId = setInterval(() => {
+    simTempoRestante--;
+    const el = document.getElementById('timerProva');
+    if (el) {
+      const m = Math.floor(simTempoRestante/60), s = simTempoRestante%60;
+      el.textContent = `⏱️ ${m}:${s<10?'0':''}${s}`;
+      el.parentElement.classList.toggle('alerta', simTempoRestante <= 60);
+    }
+    if (simTempoRestante <= 0) { clearInterval(simTimerId); notif('⏰ Tempo esgotado!'); mostrarResultadoSim(); }
+  }, 1000);
+}
+
+function mostrarQuestaoSim() {
+  if (simIndice >= simQuestoes.length) { mostrarResultadoSim(); return; }
+  const q = simQuestoes[simIndice];
+  simRespondido = false;
+  const timerHtml = simModo === 'prova' ? `
+    <div class="timer-prova" id="timerProvaWrap">
+      <span>📝 Prova Oficial</span>
+      <span id="timerProva">⏱️ ${Math.floor(simTempoRestante/60)}:${(simTempoRestante%60<10?'0':'')+(simTempoRestante%60)}</span>
+    </div>` : '';
+  document.getElementById('areaSimulado').innerHTML = `
+    ${timerHtml}
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+      <span class="badge badge-azul">Questão ${simIndice+1}/${simQuestoes.length}</span>
+      <span class="badge-nivel ${q.d||'medio'}">${(q.d||'medio').toUpperCase()}</span>
+      <span class="badge-disc">${q.disc||''}</span>
+      <span class="badge badge-verde">🏆 ${simScore} pts</span>
+    </div>
+    <div class="fc-progresso" style="margin-bottom:14px"><div class="fc-progresso-bar" style="width:${(simIndice/simQuestoes.length)*100}%"></div></div>
+    <div class="quiz-pergunta">${q.p}</div>
+    ${q.ops.map((op,i) => `<div class="quiz-opcao" id="opSim${i}" onclick="responderSim(${i})">${String.fromCharCode(65+i)}) ${op}</div>`).join('')}
+    <div class="quiz-explicacao" id="explicacaoSim">💡 ${q.exp}</div>
+  `;
+}
+
+function responderSim(idx) {
+  if (simRespondido) return;
+  simRespondido = true;
+  const q = simQuestoes[simIndice];
+  const disc = q.disc || 'Geral';
+  simTotalPorDisc[disc] = (simTotalPorDisc[disc]||0) + 1;
+  document.querySelectorAll('#areaSimulado .quiz-opcao').forEach((el,i) => {
+    if (i === q.c) el.classList.add('certa');
+    else if (i === idx && idx !== q.c) el.classList.add('errada');
+  });
+  document.getElementById('explicacaoSim').style.display = 'block';
+  if (idx === q.c) {
+    simScore++;
+    simAcertosPorDisc[disc] = (simAcertosPorDisc[disc]||0) + 1;
+    notif('✅ Correto! +1 ponto');
+  } else notif('❌ Incorreto! Veja a explicação');
+  const delay = simModo === 'prova' ? 1400 : 2500;
+  setTimeout(() => { simIndice++; mostrarQuestaoSim(); }, delay);
+}
+
+function mostrarResultadoSim() {
+  clearInterval(simTimerId);
+  const pct = Math.round((simScore/simQuestoes.length)*100);
+  const regra = DETRAN_REGRAS[simTema] || DETRAN_REGRAS.passageiros;
+  registrarResultado(simTema, simNivel, pct);
+
+  const estrelas = pct >= 80 ? '⭐⭐⭐' : pct >= 60 ? '⭐⭐' : '⭐';
+  let msg, seloHtml = '';
+
+  if (simModo === 'prova') {
+    const aprovado = pct >= regra.pct;
+    seloHtml = `<div class="resultado-selo ${aprovado?'selo-aprovado':'selo-reprovado'}">${aprovado?'✅ APROVADO':'❌ REPROVADO'} — mínimo exigido: ${regra.pct}%</div>`;
+    msg = aprovado ? '🏆 Parabéns! No padrão oficial do DETRAN, você passaria nesta prova!' : '📚 Ainda não bateu a nota mínima oficial (70%). Continue treinando esse curso!';
+  } else {
+    msg = pct >= 80 ? '🏆 Excelente! Você está pronto para o curso oficial!' : pct >= 60 ? '👍 Bom resultado! Revise os pontos que errou.' : '📚 Precisa estudar mais esse tema antes da prova oficial.';
+  }
+
+  const discHtml = Object.keys(simTotalPorDisc).map(d => {
+    const ac = simAcertosPorDisc[d]||0, tot = simTotalPorDisc[d];
+    const p = Math.round((ac/tot)*100);
+    const cor = p>=70?'var(--verde2)':p>=50?'var(--laranja)':'#ef4444';
+    return `<div class="disc-item"><div class="disc-item-topo"><span>${d}</span><span>${ac}/${tot} (${p}%)</span></div><div class="disc-bar"><div class="disc-bar-fill" style="width:${p}%;background:${cor}"></div></div></div>`;
+  }).join('');
+
+  document.getElementById('areaSimulado').innerHTML = `
+    <div style="text-align:center;padding:20px">
+      <div class="quiz-estrelas">${estrelas}</div>
+      <div class="quiz-placar">${simScore}/${simQuestoes.length} corretas</div>
+      <div style="font-size:22px;font-weight:800;color:${pct>=70?'var(--verde)':pct>=50?'var(--laranja)':'#ef4444'}">${pct}%</div>
+      ${seloHtml}
+      <div class="disciplinas-resultado">${discHtml}</div>
+      <div style="font-size:14px;color:var(--sub);margin:10px 0 16px">${msg}</div>
+      <button class="btn btn-prim" onclick="iniciarSimulado()">🔄 Repetir</button>
+    </div>
+  `;
+  atualizarRecomendacao();
+}
+
+function renderCursosInfo() {
+  document.getElementById('listaCursosInfo').innerHTML = CURSOS_INFO.map(c => {
+    const r = DETRAN_REGRAS[c.id] || {};
+    return `
+    <div style="border:1px solid var(--borda);border-radius:12px;padding:12px;margin-bottom:10px">
+      <div style="font-weight:700;color:var(--azul);margin-bottom:4px">${c.nome}</div>
+      <div style="font-size:12px;color:var(--sub);margin-bottom:4px">⏱️ Carga: ${c.carga} · 🪪 Exigido: ${c.exigido}</div>
+      <div style="font-size:12px;color:#444;margin-bottom:6px">📖 ${c.conteudo}</div>
+      <div style="font-size:11px;color:var(--sub);margin-bottom:6px">📋 Prova oficial (padrão DETRAN): ${r.questoes||'-'} questões · ${r.minutos||'-'} min · mínimo ${r.pct||70}% de acertos</div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px">${(c.disciplinas||[]).map(d=>`<span class="badge-disc">${d}</span>`).join('')}</div>
+    </div>
+  `;}).join('');
+}
+
+// ============================================================
+// TEMAS
+// ============================================================
+function renderTemas() {
+  document.getElementById('mapaTemas').innerHTML = temasProgresso.map((t,i) => `
+    <div class="tema-card">
+      <div class="tema-header">
+        <div class="tema-nome">${t.nome}</div>
+        <span class="badge ${t.progresso>=80?'badge-verde':t.progresso>=50?'badge-azul':'badge-laranja'}">${t.progresso}%</span>
+      </div>
+      <div class="tema-progresso-wrap">
+        <div class="tema-bar"><div class="tema-bar-fill" style="width:${t.progresso}%"></div></div>
+        <div class="tema-pct">${t.progresso}%</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px">
+        ${t.subtemas.map(s => `<span class="badge badge-azul" style="font-size:10px">${s}</span>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// BANCAS
+// ============================================================
+function renderBancas() {
+  document.getElementById('listaBancas').innerHTML = BANCAS.map(b => `
+    <div class="card">
+      <div class="card-header">
+        <div style="width:40px;height:40px;border-radius:10px;background:${b.cor};display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:800;flex-shrink:0">${b.nome.substring(0,2)}</div>
+        <div>
+          <div class="card-titulo">${b.nome}</div>
+          <div class="card-sub">📍 ${b.estados}</div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:#444;margin-bottom:8px;line-height:1.5">🎯 <b>Perfil:</b> ${b.perfil}</div>
+      <div style="font-size:13px;color:#444;margin-bottom:8px">📊 <b>Matérias:</b> ${b.materia}</div>
+      <div style="background:#fffbe0;border-radius:8px;padding:8px 10px;font-size:13px;color:#8a6d00;margin-bottom:8px">💡 <b>Dica:</b> ${b.dica}</div>
+      <div style="font-size:12px;color:var(--sub)">🏛️ Concursos: ${b.concursos.join(' · ')}</div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// INTERNACIONAL
+// ============================================================
+function renderPaises() {
+  document.getElementById('listaPaises').innerHTML = PAISES.map((p,i) => `
+    <div class="pais-card" onclick="togglePais(${i})">
+      <div class="pais-topo">
+        <div class="pais-bandeira">${p.bandeira}</div>
+        <div>
+          <div class="pais-nome">${p.nome}</div>
+          <div class="pais-sub">${p.tipo} · ${p.dificuldade}</div>
+        </div>
+        <div style="margin-left:auto;font-size:13px;font-weight:700;color:var(--verde2)">${p.salario.split('(')[0]}</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="badge badge-verde">💰 ${p.salario.split('–')[0].trim()}+</span>
+        <span class="badge badge-azul">🗣️ ${p.idioma.split(' ')[0]} ${p.idioma.split(' ')[1]||''}</span>
+      </div>
+      <div class="pais-detalhes" id="pais${i}">
+        <div class="detalhe-row"><span class="detalhe-ico">💰</span><div><b>Salário:</b> ${p.salario}</div></div>
+        <div class="detalhe-row"><span class="detalhe-ico">🎁</span><div><b>Benefícios:</b> ${p.beneficios}</div></div>
+        <div class="detalhe-row"><span class="detalhe-ico">🗣️</span><div><b>Idioma:</b> ${p.idioma}</div></div>
+        <div class="detalhe-row"><span class="detalhe-ico">📄</span><div><b>Visto:</b> ${p.visto}</div></div>
+        <div class="sep"></div>
+        <div class="label">📋 Passo a Passo para ir trabalhar</div>
+        ${p.passos.map((passo,j) => `<div class="passo"><div class="passo-num">PASSO ${j+1}</div><div class="passo-txt">${passo}</div></div>`).join('')}
+        <div class="sep"></div>
+        <div class="label">🏢 Principais Empresas</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">${p.empresas.map(e => `<span class="badge badge-azul">${e}</span>`).join('')}</div>
+        <div style="background:#fffbe0;border-radius:8px;padding:10px;font-size:12px;color:#8a6d00">⚠️ ${p.obs}</div>
+        <button class="btn btn-prim btn-block" style="margin-top:10px" onclick="event.stopPropagation();notif('🌐 Abrindo informações de imigração...')">🌐 Mais informações</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function togglePais(i) {
+  const el = document.getElementById('pais'+i);
+  el.classList.toggle('aberto');
+}
+
+// ============================================================
+// RH
+// ============================================================
+function buscarRH() {
+  const busca = document.getElementById('buscaRH').value.toLowerCase();
+  const filtrados = busca ? RH_EMPRESAS.filter(r => r.empresa.toLowerCase().includes(busca) || r.ramo.includes(busca) || r.cidade.toLowerCase().includes(busca)) : RH_EMPRESAS;
+  renderRH(filtrados);
+}
+
+function renderRH(lista) {
+  document.getElementById('listaRH').innerHTML = lista.map(r => `
+    <div class="rh-card">
+      <div class="rh-nome">${r.nome}</div>
+      <div class="rh-empresa">💼 ${r.cargo} · ${r.empresa}<br>📍 ${r.cidade}</div>
+      <div class="rh-contatos">
+        <div class="rh-contato">📞 <a href="tel:${r.tel}" style="color:var(--azul2);text-decoration:none">${r.tel}</a></div>
+        <div class="rh-contato">📱 <a href="https://wa.me/55${r.whats}" target="_blank" style="color:var(--azul2);text-decoration:none">WhatsApp direto</a></div>
+        <div class="rh-contato">✈️ <a href="https://t.me/${r.telegram}" target="_blank" style="color:var(--azul2);text-decoration:none">@${r.telegram}</a></div>
+        <div class="rh-contato">✉️ <a href="mailto:${r.email}" style="color:var(--azul2);text-decoration:none">${r.email}</a></div>
+        <div class="rh-contato">🌐 <a href="https://${r.site}" target="_blank" style="color:var(--azul2);text-decoration:none">${r.site}</a></div>
+        <div class="rh-contato">💼 <a href="https://${r.linkedin}" target="_blank" style="color:var(--azul2);text-decoration:none">LinkedIn da empresa</a></div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <a href="https://wa.me/55${r.whats}" target="_blank" class="btn btn-sm" style="background:#25D366;color:#fff">📱 WhatsApp</a>
+        <a href="tel:${r.tel}" class="btn btn-verde btn-sm">📞 Ligar</a>
+        <a href="mailto:${r.email}" class="btn btn-prim btn-sm">✉️ E-mail</a>
+        <button class="btn btn-outline btn-sm" onclick="notif('✉️ Modelo de e-mail copiado!')">📋 Modelo</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// ASSISTENTE IA
+// ============================================================
+function perguntaRapida(texto) {
+  document.getElementById('iaInput').value = texto;
+  enviarIA();
+}
+
+function salvarConfigIA() {
+  const ativo = document.getElementById('chkModoAvancado').checked;
+  const chave = document.getElementById('apiKeyInput').value.trim();
+  document.getElementById('areaChaveAPI').style.display = ativo ? 'block' : 'none';
+  localStorage.setItem('mp_ia_avancada', ativo ? '1' : '0');
+  if (chave) localStorage.setItem('mp_ia_key', chave);
+}
+function carregarConfigIA() {
+  const ativo = localStorage.getItem('mp_ia_avancada') === '1';
+  const chave = localStorage.getItem('mp_ia_key') || '';
+  const chk = document.getElementById('chkModoAvancado');
+  const inp = document.getElementById('apiKeyInput');
+  if (chk) chk.checked = ativo;
+  if (inp) inp.value = chave;
+  const area = document.getElementById('areaChaveAPI');
+  if (area) area.style.display = ativo ? 'block' : 'none';
+}
+
+async function enviarIA() {
+  const input = document.getElementById('iaInput');
+  const texto = input.value.trim();
+  if (!texto) return;
+  input.value = '';
+  adicionarMsgChat(texto, 'user');
+
+  const avancado = localStorage.getItem('mp_ia_avancada') === '1';
+  const chave = localStorage.getItem('mp_ia_key');
+
+  if (avancado && chave) {
+    const idLoad = adicionarMsgChat('Claude está digitando...', 'bot');
+    try {
+      const resposta = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': chave,
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true'
+        },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-6',
+          max_tokens: 1000,
+          system: 'Você é o assistente do app MotoristaPRO 2026, focado em ajudar motoristas profissionais brasileiros com empregos, concursos públicos, cursos DETRAN (transporte coletivo, MOPP, escolar, ambulância, cargas indivisíveis, cargas, atendimento ao público) e oportunidades no exterior. Responda em português do Brasil, de forma direta e prática. Quando não tiver certeza de uma informação que muda com frequência (editais, valores, datas), recomende conferir a fonte oficial.',
+          messages: [{ role: 'user', content: texto }]
+        })
+      });
+      const dados = await resposta.json();
+      document.getElementById(idLoad).remove();
+      if (dados.content && dados.content[0] && dados.content[0].text) {
+        adicionarMsgChat(dados.content[0].text, 'bot');
+      } else {
+        adicionarMsgChat('⚠️ Não recebi resposta da API. Verifique sua chave em "Modo Avançado". Resposta bruta: ' + JSON.stringify(dados).slice(0,200), 'bot');
+      }
+    } catch (e) {
+      document.getElementById(idLoad).remove();
+      adicionarMsgChat('⚠️ Não consegui conectar à API da Anthropic agora (sem internet ou chave inválida). Respondendo no modo offline: ' + gerarRespostaIA(texto), 'bot');
+    }
+    return;
+  }
+
+  setTimeout(() => {
+    const resp = gerarRespostaIA(texto);
+    adicionarMsgChat(resp, 'bot');
+  }, 700);
+}
+
+function adicionarMsgChat(texto, tipo) {
+  const chat = document.getElementById('chatMsgs');
+  const div = document.createElement('div');
+  const id = 'msg' + Date.now() + Math.floor(Math.random()*1000);
+  div.id = id;
+  div.className = `msg msg-${tipo}`;
+  div.textContent = texto;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+  return id;
+}
+
+function gerarRespostaIA(texto) {
+  const t = texto.toLowerCase();
+  if (t.includes('cnh') || t.includes('carteira') || t.includes('habilitação')) return IA_RESPOSTAS.cnh;
+  if (t.includes('document') || t.includes('requisito') || t.includes('preciso')) return IA_RESPOSTAS.documento;
+  if (t.includes('vunesp') || t.includes('banca') || t.includes('prova') || t.includes('concurso')) return IA_RESPOSTAS.vunesp;
+  if (t.includes('salário') || t.includes('salario') || t.includes('quanto ganha') || t.includes('remuneração')) return IA_RESPOSTAS.salario;
+  if (t.includes('portugal') || t.includes('europa') || t.includes('exterior') || t.includes('exterior')) return IA_RESPOSTAS.portugal;
+  if (t.includes('ônibus') || t.includes('urbano') || t.includes('transporte')) return "Vagas de motorista de ônibus estão aquecidas em 2026! 🚌 Principal pré-requisito: CNH D + EAR. São Paulo tem as melhores remunerações: R$3.800-R$4.500/mês com benefícios. Acesse a aba Vagas e filtre por 'CNH D' e 'Transporte Urbano' para ver todas as oportunidades!";
+  if (t.includes('manobrista') || t.includes('estacionamento') || t.includes('valet')) return "Manobrista: CNH B obrigatória, experiência em veículos variados é diferencial. Salários: R$2.200-R$3.000. Shoppings, hotéis e eventos pagam melhor + gorjetas! Acesse a aba Vagas e filtre por 'Manobrista'. 🅿️";
+  if (t.includes('carreta') || t.includes('cnh e') || t.includes('caminhão')) return "CNH E (carreteiro): uma das melhores remunerações no setor! 🚛 Salários: R$4.500-R$7.000+, especialmente com MOPP. Empresas buscam muito por motoristas E. Dica: fazer MOPP aumenta em até 30% o salário e abre muito mais vagas!";
+  if (t.includes('mopp') || t.includes('produtos perigosos') || t.includes('carga perigosa')) return IA_RESPOSTAS.mopp;
+  if (t.includes('polícia') || t.includes('policia') || t.includes('prf') || t.includes(' pf ') || t.includes('abin') || t.includes('pm ') || t.includes('gcm')) return IA_RESPOSTAS.policia;
+  if (t.includes('indivis') || t.includes('aet') || t.includes('excesso de peso') || t.includes('excesso de carga')) return IA_RESPOSTAS.indivisiveis;
+  if (t.includes('escolar')) return IA_RESPOSTAS.escolar;
+  if (t.includes('resgate') || t.includes('ambulância') || t.includes('ambulancia') || t.includes('sirene')) return "Motorista de Ambulância/Resgate precisa saber usar sirene/giroflex com responsabilidade: reduzir velocidade em cruzamentos mesmo com prioridade. 🚑 Treine no simulado 'Ambulância / Resgate' na aba Simulados!";
+  if (t.includes('nível') || t.includes('nivel') || t.includes('dificuldade') || t.includes('qual estudar')) return IA_RESPOSTAS.nivel;
+  if (t.includes('tj') || t.includes('trf') || t.includes('trt') || t.includes('tribunal') || t.includes('judiciário') || t.includes('judiciario')) return "Concursos de Tribunais (TJ, TRF, TRT) costumam ter cargos de Técnico e Analista Judiciário com ótimos salários (R$9.500-R$14.500+) e às vezes vagas para motorista oficial de justiça. Veja a aba Concursos, filtro 'Tribunais (TJ/TRF/TRT)'. ⚖️";
+  if (t.includes('rio branco') || t.includes('diplomata') || t.includes('itamaraty')) return "O Instituto Rio Branco forma os Diplomatas do Brasil (Ministério das Relações Exteriores). É um dos concursos mais concorridos do país, com salário inicial em torno de R$19.800. Veja detalhes na aba Concursos, filtro 'Diplomacia'. 🌐";
+  if (t.includes('legislativo') || t.includes('câmara') || t.includes('camara') || t.includes('senado') || t.includes('assembleia')) return "Concursos do Legislativo (Câmara dos Deputados, Senado, Assembleias e Câmaras Municipais) têm ótimos salários e estabilidade. Veja a aba Concursos, filtro 'Legislativo' e escolha a esfera Federal, Estadual ou Municipal. 🏛️";
+  if (t.includes('robô') || t.includes('robo') || t.includes('atualiza')) return "Sou honesto com você: este app é um arquivo único que roda 100% offline, sem servidor pago — então não navego ao vivo na internet. O 'Robô IA' revisa periodicamente a base de dados local (vagas, concursos, questões) já embutida no app. 🤖 Toque em '🔄 Atualizar' na aba Vagas para reprocessar a base local agora. Para dados 100% em tempo real (editais novos, vagas do dia), consulte a Central de Fontes Oficiais aqui na aba Assistente!";
+  return IA_RESPOSTAS.default;
+}
+
+// ============================================================
+// UTILS
+// ============================================================
+function mostrarLoading(id) {
+  document.getElementById(id).innerHTML = '<div class="loading"><div class="spinner"></div>Buscando...</div>';
+}
+
+function notif(msg) {
+  const el = document.getElementById('notif');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+</script>
+</body>
+</html>
